@@ -1068,7 +1068,7 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
   <div class="theme-progress" aria-hidden="true"><span id="theme-progress-bar"></span></div>
 </div>
 
-<audio id="audio-proverbio" src="assets/asset-36.b64" preload="auto"></audio>
+<audio id="audio-proverbio" src="assets/asset-37.b64" preload="auto"></audio>
 <div class="final-banner" id="final-banner" role="button" tabindex="0" aria-pressed="false" aria-label="Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25. Toca para Escuchar el Proverbio.">
   <div class="final-banner-track" aria-hidden="true">
     <div class="final-banner-group"><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span></div>
@@ -1745,7 +1745,7 @@ if(banner&&proverbio){
   };
   var proverbioToken=0,proverbioPending=false;
   var waitProverbioReady=function(){
-    var ready=(window.__assetReady&&window.__assetReady["asset-36.b64"])||Promise.resolve();
+    var ready=(window.__assetReady&&window.__assetReady["asset-37.b64"])||Promise.resolve();
     return ready.then(function(){
       if(proverbio.readyState>=2)return;
       return new Promise(function(resolve){
@@ -1788,7 +1788,7 @@ if(banner&&proverbio){
 <script>
 /* Carga los archivos multimedia guardados en assets/ y los coloca en su sitio. */
 (function(){
-var MIMES={"asset-01.b64": "image/jpeg", "asset-02.b64": "audio/mpeg", "asset-03.b64": "image/jpeg", "asset-04.b64": "video/mp4", "asset-05.b64": "audio/mpeg", "asset-06.b64": "image/jpeg", "asset-07.b64": "video/mp4", "asset-08.b64": "audio/mpeg", "asset-09.b64": "video/mp4", "asset-10.b64": "image/jpeg", "asset-11.b64": "audio/mpeg", "asset-12.b64": "image/jpeg", "asset-13.b64": "video/mp4", "asset-14.b64": "audio/mpeg", "asset-15.b64": "image/jpeg", "asset-16.b64": "video/mp4", "asset-17.b64": "audio/mpeg", "asset-18.b64": "image/jpeg", "asset-19.b64": "video/mp4", "asset-20.b64": "audio/mpeg", "asset-21.b64": "image/jpeg", "asset-22.b64": "video/mp4", "asset-23.b64": "audio/mpeg", "asset-24.b64": "image/jpeg", "asset-25.b64": "video/mp4", "asset-26.b64": "audio/mpeg", "asset-27.b64": "image/jpeg", "asset-28.b64": "video/mp4", "asset-29.b64": "audio/mpeg", "asset-30.b64": "image/jpeg", "asset-31.b64": "image/jpeg", "asset-32.b64": "image/jpeg", "asset-33.b64": "image/jpeg", "asset-34.b64": "image/jpeg", "asset-35.b64": "image/jpeg", "asset-36.b64": "audio/mpeg"};
+var MIMES={"asset-01.b64": "image/jpeg", "asset-02.b64": "audio/mpeg", "asset-03.b64": "image/jpeg", "asset-04.b64": "video/mp4", "asset-05.b64": "audio/mpeg", "asset-06.b64": "image/jpeg", "asset-07.b64": "video/mp4", "asset-08.b64": "audio/mpeg", "asset-09.b64": "video/mp4", "asset-10.b64": "image/jpeg", "asset-11.b64": "audio/mpeg", "asset-12.b64": "image/jpeg", "asset-13.b64": "video/mp4", "asset-14.b64": "audio/mpeg", "asset-15.b64": "image/jpeg", "asset-16.b64": "video/mp4", "asset-17.b64": "audio/mpeg", "asset-18.b64": "image/jpeg", "asset-19.b64": "video/mp4", "asset-20.b64": "audio/mpeg", "asset-21.b64": "image/jpeg", "asset-22.b64": "video/mp4", "asset-23.b64": "audio/mpeg", "asset-24.b64": "image/jpeg", "asset-25.b64": "video/mp4", "asset-26.b64": "audio/mpeg", "asset-27.b64": "image/jpeg", "asset-28.b64": "video/mp4", "asset-29.b64": "audio/mpeg", "asset-30.b64": "image/jpeg", "asset-31.b64": "image/jpeg", "asset-32.b64": "image/jpeg", "asset-33.b64": "image/jpeg", "asset-34.b64": "image/jpeg", "asset-35.b64": "image/jpeg", "asset-37.b64": "audio/mpeg"};
 var groups={};
 document.querySelectorAll('[src$=".b64"],[href$=".b64"],[poster$=".b64"],meta[content$=".b64"]').forEach(function(el){
   ['src','href','poster','content'].forEach(function(attr){
@@ -1811,7 +1811,7 @@ function load(name){
 }
 Object.keys(groups).forEach(function(name){
   var first=groups[name][0][0];
-  if(name==='asset-36.b64'){load(name);}else if(first.tagName==='VIDEO'||first.tagName==='AUDIO'){
+  if(name==='asset-37.b64'){load(name);}else if(first.tagName==='VIDEO'||first.tagName==='AUDIO'){
     var target=first.closest('.svc-card')||first;
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(name);io.disconnect();}});},{rootMargin:'800px 0px'});
