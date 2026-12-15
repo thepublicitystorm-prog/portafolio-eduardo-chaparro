@@ -596,47 +596,10 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
 @keyframes final-banner-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media print{.final-banner{display:none!important}}
 
-/* Miniperfil independiente por servicio (muestra: Diseño Gráfico).
-   Solo se ve con ?servicio=diseno-grafico; el portafolio principal
-   queda intacto y la tarjeta 1 gana dos accesos discretos. */
-.svc-actions{display:flex;gap:8px;margin:14px 22px 20px;flex:none}
-.svc-actions a,.svc-actions button{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;border-radius:999px;font-weight:700;font-size:.9rem;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer;transition:background-color 1.4s ease,color 1.4s ease,border-color 1.4s ease}
-.svc-actions .svc-presentacion{background:var(--accent);border:2px solid var(--accent);color:var(--on-accent)}
-.svc-actions .svc-compartir{background:var(--surface);border:2px solid var(--accent);color:var(--accent)}
-.svc-actions .svc-compartir:hover{background:var(--surface2)}
-.mini-perfil{display:none}
-body.mini-mode nav,body.mini-mode header.box,body.mini-mode section.box:not(.mini-perfil),body.mini-mode footer.box{display:none!important}
-body.mini-mode .mini-perfil{display:block}
-.mini-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.mini-head img{width:92px;height:92px;flex:none;border-radius:50%;object-fit:cover;object-position:center 22%;border:3px solid var(--accent);box-shadow:var(--shadow)}
-.mini-head h1{font-size:clamp(1.5rem,4.5vw,2.3rem);line-height:1.15;color:var(--ink2)}
-.mini-service{margin-top:4px;font-size:clamp(1.1rem,3vw,1.45rem);font-weight:800;color:var(--accent)}
-.mini-meta{margin-top:4px;font-weight:700;color:var(--grey2)}
-.mini-grid{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}
-@media(max-width:900px){.mini-grid{grid-template-columns:1fr}}
-.mini-col{display:grid;gap:16px}
-.mini-block{background:var(--surface);border:1px solid var(--line2);border-radius:16px;padding:20px;box-shadow:0 10px 26px rgba(0,0,0,.05);transition:background-color 1.4s ease,border-color 1.4s ease}
-.mini-block h3{font-size:1.08rem;font-weight:800;color:var(--ink2)}
-.mini-block p{margin-top:8px;color:var(--grey2);line-height:1.6}
-.mini-block .chips{margin:12px 0 0}
-.mini-block ol{margin:10px 0 0;padding-left:1.25em;color:var(--grey2);line-height:1.65}
-.mini-block ol b{color:var(--ink2)}
-.mini-examples{display:grid;gap:8px;margin-top:12px}
-.mini-examples a{display:block;padding:12px 14px;border:1.5px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--ink2);text-decoration:none;transition:background-color 1.4s ease,border-color 1.4s ease}
-.mini-examples a:hover{border-color:var(--accent);background:var(--surface2)}
-.mini-examples b{display:block}
-.mini-examples span{color:var(--grey2);font-size:.92rem}
-.mini-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.mini-actions .btn{flex:1 1 200px;cursor:pointer}
-.mini-exit{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px}
-.mini-exit a{font-weight:700;color:var(--accent);text-decoration:none}
-.mini-exit a:hover{text-decoration:underline;text-underline-offset:3px}
-@media print{body.mini-mode .mini-perfil{display:block}}
 </style>
 <noscript><style>.card-scroll{overflow-y:auto}</style></noscript>
 </head>
 <body>
-<script>if(new URLSearchParams(location.search).get("servicio")==="diseno-grafico"){document.body.classList.add("mini-mode");document.title="Diseño Gráfico — Luis Eduardo Chaparro Ch | LECH";}</script>
 
 <nav aria-label="Navegación Principal">
   <div class="wrap">
@@ -671,77 +634,6 @@ body.mini-mode .mini-perfil{display:block}
     </div>
   </div>
 </nav>
-
-<!-- MINIPERFIL · DISEÑO GRÁFICO: presentación independiente para compartir
-     solo este servicio con ?servicio=diseno-grafico -->
-<section class="box mini-perfil" id="mini-diseno-grafico" aria-label="Presentación De Diseño Gráfico">
-  <div class="wrap">
-    <div class="mini-head">
-      <img decoding="async" src="assets/asset-01.b64" alt="Retrato profesional de Luis Eduardo Chaparro Ch">
-      <div>
-        <h1>Luis Eduardo Chaparro Ch</h1>
-        <p class="mini-service">Diseño Gráfico</p>
-        <p class="mini-meta">25 Años De Experiencia · Estratega Digital</p>
-        <p class="frase-fija">Creatividad Con Visión. Soluciones Con Propósito.</p>
-      </div>
-    </div>
-
-    <div class="mini-grid">
-      <article class="svc-card mini-card">
-        <h3><span class="n">1.</span> Diseño Gráfico</h3>
-        <div class="svc-visual morph">
-          <img decoding="async" src="assets/asset-03.b64" alt="Luis Eduardo Chaparro trabajando en su estudio de diseño gráfico, con carteles de branding e identidad visual">
-          <video src="assets/asset-04.b64" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
-        </div>
-        <audio id="audio-mini-1" src="assets/asset-05.b64" preload="none"></audio>
-        <div class="svc-body card-scroll is-top" data-audio="audio-mini-1" data-audio-title="Diseño Gráfico">
-          <p class="svc-lead">Creatividad que Construye Marcas.</p>
-          <p>Experto en Soluciones Integrales en Diseño Gráfico para Empresas, Negocios y Particulares: Branding, Logos, Imagen Corporativa, Publicidad, Flyers, Carteles, Menús, Catálogos, Diseño de Marcas, Packaging, Rotulación, Material Corporativo y Comunicación Visual.</p>
-          <p class="svc-quote">&ldquo;Construye, Renueva y Potencializa Tu Imagen.&rdquo;</p>
-        </div>
-      </article>
-
-      <div class="mini-col">
-        <div class="mini-block">
-          <h3>Qué Incluye</h3>
-          <div class="chips">
-            <span>Branding</span><span>Logos</span><span>Imagen Corporativa</span><span>Publicidad</span><span>Flyers</span><span>Carteles</span><span>Menús</span><span>Catálogos</span><span>Diseño de Marcas</span><span>Packaging</span><span>Rotulación</span><span>Material Corporativo</span><span>Comunicación Visual</span>
-          </div>
-        </div>
-        <div class="mini-block">
-          <h3>Para Quién Es</h3>
-          <p>Para Empresas, Negocios y Particulares que Quieren Construir, Renovar y Potencializar su Imagen con una Comunicación Visual Clara y Profesional.</p>
-        </div>
-        <div class="mini-block">
-          <h3>Ejemplos Reales</h3>
-          <div class="mini-examples">
-            <a href="https://thepublicitystorm-prog.github.io/indigo/" target="_blank" rel="noopener"><b>INDIGO FOOD</b><span>Menús Diarios que se Entienden y se Antojan de un Vistazo.</span></a>
-            <a href="https://nexfood24horas.com" target="_blank" rel="noopener"><b>NexFood 24 Horas</b><span>Tienda y Menú Digital con Pedidos en Línea, Funcionando Hoy.</span></a>
-            <a href="https://menus.nexfood24horas.com" target="_blank" rel="noopener"><b>Portal De Menús</b><span>Cartas Digitales Fáciles de Compartir con tus Clientes.</span></a>
-          </div>
-        </div>
-        <div class="mini-block">
-          <h3>Cómo Trabajo</h3>
-          <ol>
-            <li><b>Me Cuentas Tu Idea.</b> Me Explicas Qué Necesitas y Qué Quieres Conseguir, por WhatsApp o Correo, en tus Propias Palabras.</li>
-            <li><b>Definimos La Solución.</b> Te Presento una Propuesta Clara con el Alcance del Trabajo y los Materiales que Necesito de Ti.</li>
-            <li><b>Recibes Tu Proyecto.</b> Te Entrego el Trabajo Preparado para Utilizarlo y Compartirlo, y Revisamos los Ajustes Acordados.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-
-    <div class="mini-actions">
-      <a class="btn btn-solid" href="https://wa.me/34610735953?text=Hola%20Eduardo%2C%20vi%20tu%20presentaci%C3%B3n%20de%20Dise%C3%B1o%20Gr%C3%A1fico%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener">WhatsApp · +34 610 735 953</a>
-      <a class="btn btn-outline" href="mailto:lechpublicidad@gmail.com?subject=Dise%C3%B1o%20Gr%C3%A1fico">Correo · lechpublicidad@gmail.com</a>
-      <button class="btn btn-outline" type="button" data-share-mini>Compartir Esta Presentación</button>
-    </div>
-    <div class="mini-exit">
-      <a href="./">Ver Mi Portafolio Completo</a>
-      <a href="./#servicios">Ver Otros Servicios</a>
-    </div>
-  </div>
-</section>
 
 <!-- 1 · SOBRE MI -->
 <header class="box" id="inicio">
@@ -827,10 +719,6 @@ body.mini-mode .mini-perfil{display:block}
           <p class="svc-lead">Creatividad que Construye Marcas.</p>
           <p>Experto en Soluciones Integrales en Diseño Gráfico para Empresas, Negocios y Particulares: Branding, Logos, Imagen Corporativa, Publicidad, Flyers, Carteles, Menús, Catálogos, Diseño de Marcas, Packaging, Rotulación, Material Corporativo y Comunicación Visual.</p>
           <p class="svc-quote">&ldquo;Construye, Renueva y Potencializa Tu Imagen.&rdquo;</p>
-        </div>
-        <div class="svc-actions">
-          <a class="svc-presentacion" href="?servicio=diseno-grafico">Ver Presentación</a>
-          <button class="svc-compartir" type="button" data-share-mini>Compartir</button>
         </div>
       </article>
 
@@ -1814,30 +1702,6 @@ function syncVideoSoundButton(video){
     cardIO.observe(card);
   });
 })();
-/* Compartir la presentación independiente de Diseño Gráfico: en el móvil
-   abre el menú de compartir del sistema (WhatsApp, correo…) y, si no,
-   copia el enlace directo para pegarlo donde se quiera recomendar. */
-$$("[data-share-mini]").forEach(function(btn){
-  btn.addEventListener("click",function(){
-    var url=location.origin+location.pathname+"?servicio=diseno-grafico";
-    var done=function(){
-      var old=btn.textContent;
-      btn.textContent="¡Enlace Copiado!";
-      setTimeout(function(){btn.textContent=old;},2200);
-    };
-    if(navigator.share){
-      navigator.share({title:"Diseño Gráfico — Luis Eduardo Chaparro Ch",text:"Te comparto la presentación de Diseño Gráfico de Luis Eduardo Chaparro Ch, Estratega Digital con 25 años de experiencia.",url:url}).catch(function(){});
-    }else if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(url).then(done).catch(function(){});
-    }else{
-      var ta=document.createElement("textarea");
-      ta.value=url;ta.style.position="fixed";ta.style.opacity="0";
-      document.body.appendChild(ta);ta.select();
-      try{document.execCommand("copy");done();}catch(e){}
-      ta.remove();
-    }
-  });
-});
 })();
 </script>
 <script>
@@ -1863,8 +1727,7 @@ function load(name){
 }
 Object.keys(groups).forEach(function(name){
   var first=groups[name][0][0];
-  if(document.body.classList.contains('mini-mode')&&['asset-01.b64','asset-03.b64','asset-04.b64','asset-05.b64'].indexOf(name)>=0){load(name);}
-  else if(first.tagName==='VIDEO'||first.tagName==='AUDIO'){
+  if(first.tagName==='VIDEO'||first.tagName==='AUDIO'){
     var target=first.closest('.svc-card')||first;
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(name);io.disconnect();}});},{rootMargin:'800px 0px'});
