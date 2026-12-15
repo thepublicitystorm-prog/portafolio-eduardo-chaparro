@@ -517,7 +517,9 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
 }
 /* Servicios: las 9 tarjetas con el mismo alto; titulo y foto fijos, texto en lectura automatica lenta, boton fijo abajo */
 .svc-card{height:726px}
-.svc-card h3{display:flex;align-items:center;gap:.35em;flex:none;height:104px;padding:16px 22px}
+.svc-card h3{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;flex:none;height:104px;padding:14px 22px}
+.svc-card h3 .svc-title-line{display:block;line-height:1.25}
+.svc-card h3 .svc-sub{display:block;font-size:.82rem;font-weight:700;line-height:1.3;color:var(--grey2);letter-spacing:.01em}
 .svc-cta,.svc-example{flex:none}
 .svc-card h3 a{min-width:0}
 .svc-visual.video{height:176px;aspect-ratio:auto}
@@ -589,7 +591,7 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
 
 /* Banner final: frase en Arial sencilla de 3 pt, moviéndose de derecha a
    izquierda en movimiento infinito, como último elemento de la página. */
-.final-banner{position:relative;z-index:1;overflow:hidden;border-top:1px solid var(--line2);background:var(--surface);padding:8px 0 calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transition:background-color 1.4s ease,border-color 1.4s ease}
+.final-banner{cursor:pointer;position:relative;z-index:1;overflow:hidden;border-top:1px solid var(--line2);background:var(--surface);padding:8px 0 calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transition:background-color 1.4s ease,border-color 1.4s ease}
 .final-banner-track{display:flex;width:max-content;animation:final-banner-move 45s linear infinite;will-change:transform}
 .final-banner-group{display:flex;flex:none}
 .final-banner-group span{flex:none;white-space:nowrap;padding-right:28px;font-family:Arial,Helvetica,sans-serif;font-size:3pt;font-weight:400;line-height:1.6;letter-spacing:.02em;color:var(--ink2);transition:color 1.4s ease}
@@ -709,7 +711,7 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
     <div class="svc-grid">
 
       <article class="svc-card" id="svc-1">
-        <h3><span class="n">1.</span> Diseño Gráfico</h3>
+        <h3><span class="svc-title-line"><span class="n">1.</span> Diseño Gráfico</span><span class="svc-sub">Marcas, Logos e Imagen Corporativa</span></h3>
         <div class="svc-visual morph" id="diseno-grafico-visual">
           <img decoding="async" src="assets/asset-03.b64" alt="Luis Eduardo Chaparro trabajando en su estudio de diseño gráfico, con carteles de branding e identidad visual" loading="lazy">
           <video src="assets/asset-04.b64" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
@@ -718,12 +720,13 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
         <div class="svc-body card-scroll is-top" data-audio="audio-svc-1" data-audio-title="Diseño Gráfico">
           <p class="svc-lead">Creatividad que Construye Marcas.</p>
           <p>Experto en Soluciones Integrales en Diseño Gráfico para Empresas, Negocios y Particulares: Branding, Logos, Imagen Corporativa, Publicidad, Flyers, Carteles, Menús, Catálogos, Diseño de Marcas, Packaging, Rotulación, Material Corporativo y Comunicación Visual.</p>
+          <p>Cada Pieza se Diseña Pensando en Tu Público, en el Mensaje que Quieres Transmitir y en el Medio donde se va a Publicar, ya sea Impreso, en Redes Sociales o en Tu Negocio. También Puedo Renovar una Imagen Existente, Ordenar Tus Materiales y Dejarte Archivos Listos para Usar y Compartir.</p>
           <p class="svc-quote">&ldquo;Construye, Renueva y Potencializa Tu Imagen.&rdquo;</p>
         </div>
       </article>
 
       <article class="svc-card" id="svc-2">
-        <h3><span class="n">2.</span> Fotografía Digital Profesional A Distancia</h3>
+        <h3><span class="svc-title-line"><span class="n">2.</span> Fotografía Digital Profesional A Distancia</span><span class="svc-sub">Calidad Profesional sin Desplazamientos</span></h3>
         <div class="svc-visual morph">
           <img decoding="async" src="assets/asset-06.b64" alt="Luis Eduardo Chaparro en su estudio fotográfico digital, editando una fotografía familiar en el ordenador" loading="lazy">
           <video src="assets/asset-07.b64" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
@@ -744,18 +747,20 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
       </article>
 
       <article class="svc-card" id="svc-3">
-        <h3><span class="n">3.</span> Edición De Vídeo Y Producción Audiovisual</h3>
+        <h3><span class="svc-title-line"><span class="n">3.</span> Edición De Vídeo Y Producción Audiovisual</span><span class="svc-sub">Vídeos para Redes y Negocios</span></h3>
         <div class="svc-visual video">
           <video src="assets/asset-09.b64" poster="assets/asset-10.b64" controls loop playsinline preload="none" aria-label="Muestra de edición de vídeo de Eduardo Chaparro: vídeo promocional de auriculares"></video>
         </div>
         <audio id="audio-svc-3" src="assets/asset-11.b64" preload="none"></audio>
         <div class="svc-body card-scroll is-top" data-audio="audio-svc-3" data-audio-title="Edición De Vídeo Y Producción Audiovisual">
           <p>Convierto tus Fotografías y Vídeos en Contenido Audiovisual Atractivo. Creo Vídeos Promocionales, Anuncios, Presentaciones, Montajes y Piezas Adaptadas a tus Redes Sociales o Necesidades Comerciales.</p>
+          <p>Puedo Editar Grabaciones de Tu Teléfono, Fotografías, Logotipos y Textos para Crear una Pieza Clara, Dinámica y Profesional, con Música, Transiciones y Formatos Adaptados a Cada Plataforma. Es Ideal para Promocionar Productos, Servicios, Eventos, Menús, Ofertas y Contenido para Tus Clientes.</p>
+          <p class="svc-close">Tú Envías el Material y Yo lo Convierto en un Vídeo Listo para Publicar y Compartir.</p>
         </div>
       </article>
 
       <article class="svc-card" id="svc-4">
-        <h3><span class="n">4.</span> Diseño, Desarrollo Y Mantenimiento Web</h3>
+        <h3><span class="svc-title-line"><span class="n">4.</span> Diseño, Desarrollo Y Mantenimiento Web</span><span class="svc-sub">Páginas y Tiendas Online</span></h3>
         <div class="svc-visual morph">
           <img decoding="async" src="assets/asset-12.b64" alt="Luis Eduardo Chaparro diseñando páginas web y tiendas online en su ordenador" loading="lazy" style="object-position:center 28%">
           <video src="assets/asset-13.b64" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
@@ -763,12 +768,13 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
         <audio id="audio-svc-4" src="assets/asset-14.b64" preload="none"></audio>
         <div class="svc-body card-scroll is-top" data-audio="audio-svc-4" data-audio-title="Diseño, Desarrollo Y Mantenimiento Web">
           <p>Creamos Páginas Web y Tiendas Online Profesionales, Modernas y Adaptadas a tu Presupuesto, Listas para Atraer Clientes y Vender las 24 Horas. Incluimos Diseño Personalizado, Versión Móvil, Posicionamiento en Google, Dominio, Hosting y Mantenimiento.</p>
+          <p>Tu Página Quedará Clara, Rápida y Fácil de Usar desde el Teléfono, con Tus Servicios, Fotografías, Botones de Contacto y la Información que Tus Clientes Necesitan para Decidir. También Puedo Actualizar una Página Existente, Corregir su Presentación y Mantenerla al Día.</p>
           <p>Tú Tienes la Idea, Nosotros nos Encargamos de Hacerla Realidad, con Soluciones a Medida de tus Objetivos y Necesidades. ✨</p>
         </div>
       </article>
 
       <article class="svc-card" id="svc-5">
-        <h3><span class="n">5.</span> Miniaplicaciones Y Herramientas Digitales</h3>
+        <h3><span class="svc-title-line"><span class="n">5.</span> Miniaplicaciones Y Herramientas Digitales</span><span class="svc-sub">Herramientas para Tu Negocio</span></h3>
         <div class="svc-visual morph">
           <img decoding="async" src="assets/asset-15.b64" alt="Dos personas usando aplicaciones y herramientas digitales en sus teléfonos móviles" loading="lazy" style="object-position:center 42%">
           <video src="assets/asset-16.b64" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
@@ -776,11 +782,13 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
         <audio id="audio-svc-5" src="assets/asset-17.b64" preload="none"></audio>
         <div class="svc-body card-scroll is-top" data-audio="audio-svc-5" data-audio-title="Miniaplicaciones Y Herramientas Digitales">
           <p>Desarrollo Herramientas Interactivas para Facilitar las Actividades de tu Negocio. Puedo Crear Catálogos Digitales, Formularios, Sistemas de Pedidos, Aplicaciones Promocionales y Soluciones que Simplifican Procesos y Mejoran la Experiencia de tus Clientes.</p>
+          <p>Son Herramientas Sencillas, Pensadas para Resolver Tareas Concretas sin Complicar a Tus Clientes ni a Tu Equipo. Pueden Servir para Mostrar Productos, Recibir Solicitudes, Organizar Información y Ahorrar Tiempo en el Trabajo de Cada Día.</p>
+          <p class="svc-close">La Idea es que la Tecnología Trabaje para Ti, con una Presentación Clara y Fácil de Utilizar.</p>
         </div>
       </article>
 
       <article class="svc-card" id="svc-6">
-        <h3><span class="n">6.</span> Publicidad Y Marketing Digital</h3>
+        <h3><span class="svc-title-line"><span class="n">6.</span> Publicidad Y Marketing Digital</span><span class="svc-sub">Redes, Publicidad y Crecimiento</span></h3>
         <div class="svc-visual morph">
           <img decoding="async" src="assets/asset-18.b64" alt="Estrategia de marketing digital en pantalla: publicidad en redes sociales, Google Ads y resultados reales" loading="lazy" style="object-position:center 35%">
           <video src="assets/asset-19.b64" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
@@ -801,7 +809,7 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
       </article>
 
       <article class="svc-card" id="svc-7">
-        <h3><span class="n">7.</span> Inteligencia Artificial Aplicada A Negocios Y Creatividad</h3>
+        <h3><span class="svc-title-line"><span class="n">7.</span> Inteligencia Artificial Aplicada A Negocios Y Creatividad</span><span class="svc-sub">Creatividad y Productividad</span></h3>
         <div class="svc-visual morph">
           <img decoding="async" src="assets/asset-21.b64" alt="Inteligencia artificial aplicada a negocios y creatividad, con estrategia, automatización y marketing en pantalla" loading="lazy" style="object-position:center 32%">
           <video src="assets/asset-22.b64" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
@@ -809,11 +817,13 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
         <audio id="audio-svc-7" src="assets/asset-23.b64" preload="none"></audio>
         <div class="svc-body card-scroll is-top" data-audio="audio-svc-7" data-audio-title="Inteligencia Artificial Aplicada A Negocios Y Creatividad">
           <p>Incorporo Herramientas de Inteligencia Artificial para Crear Imágenes, Contenidos, Recursos Visuales y Experiencias Digitales Personalizadas. Te Ayudo a Aprovechar la Tecnología para Mejorar tus Proyectos y Optimizar Tareas.</p>
+          <p>Puedo Aplicarla en Diseño, Publicidad, Contenidos, Imágenes, Textos y Procesos de Trabajo, Siempre con Criterio Profesional y Revisión Humana. La Inteligencia Artificial no Sustituye Tu Idea: la Potencia, Acelera la Producción y Abre Nuevas Posibilidades Creativas.</p>
+          <p class="svc-close">Te Ayudo a Elegir la Herramienta Adecuada y a Usarla de Forma Práctica en Tu Negocio.</p>
         </div>
       </article>
 
       <article class="svc-card" id="svc-8">
-        <h3><span class="n">8.</span> Atención Al Cliente Y Gestión Comercial</h3>
+        <h3><span class="svc-title-line"><span class="n">8.</span> Atención Al Cliente Y Gestión Comercial</span><span class="svc-sub">Confianza y Seguimiento Comercial</span></h3>
         <div class="svc-visual morph">
           <img decoding="async" src="assets/asset-24.b64" alt="Luis Eduardo Chaparro atendiendo a una clienta por videollamada con auriculares" loading="lazy" style="object-position:center 30%">
           <video src="assets/asset-25.b64" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
@@ -821,11 +831,13 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
         <audio id="audio-svc-8" src="assets/asset-26.b64" preload="none"></audio>
         <div class="svc-body card-scroll is-top" data-audio="audio-svc-8" data-audio-title="Atención Al Cliente Y Gestión Comercial">
           <p>Te Ayudo a Gestionar la Comunicación con tus Clientes, Responder Consultas, Presentar tus Servicios y Realizar Seguimientos Comerciales. También Puedo Ayudarte a Mejorar tus Procesos de Atención y Generar Mejores Experiencias de Servicio.</p>
+          <p>Una Buena Atención Genera Confianza, Ayuda a Cerrar Ventas y Hace que los Clientes Vuelvan. Puedo Apoyarte en Mensajes, Consultas, Cotizaciones, Seguimiento de Pedidos y Comunicación Comercial, con Trato Amable, Claro y Profesional.</p>
+          <p class="svc-close">La Meta es que Cada Cliente se Sienta Escuchado, Bien Atendido y Seguro de Volver.</p>
         </div>
       </article>
 
       <article class="svc-card" id="svc-9">
-        <h3><span class="n">9.</span> Capacitación Tecnológica Para Personas Mayores</h3>
+        <h3><span class="svc-title-line"><span class="n">9.</span> Capacitación Tecnológica Para Personas Mayores</span><span class="svc-sub">Aprende Paso a Paso, sin Prisa</span></h3>
         <div class="svc-visual morph">
           <img decoding="async" src="assets/asset-27.b64" alt="Luis Eduardo Chaparro enseñando a usar el teléfono móvil a una pareja de personas mayores" loading="lazy" style="object-position:center 28%">
           <video src="assets/asset-28.b64" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
@@ -833,6 +845,8 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
         <audio id="audio-svc-9" src="assets/asset-29.b64" preload="none"></audio>
         <div class="svc-body card-scroll is-top" data-audio="audio-svc-9" data-audio-title="Capacitación Tecnológica Para Personas Mayores">
           <p>Te Enseño a Utilizar Teléfonos Inteligentes, Aplicaciones, Internet y Herramientas Digitales Mediante Explicaciones Sencillas y Prácticas. Aprenderás a Desenvolverte con Mayor Seguridad, Independencia y Confianza en la Tecnología.</p>
+          <p>Aprenderás Paso a Paso, sin Prisa y sin Lenguaje Complicado: Llamadas, Mensajes, Fotografías, Videollamadas, Aplicaciones Útiles y Cuidados Básicos para Evitar Engaños en Internet. Las Clases se Adaptan a Tu Ritmo y a lo que Realmente Necesitas en Tu Vida Diaria.</p>
+          <p class="svc-close">La Tecnología También es para Ti, y Puedes Aprenderla con Calma y Confianza.</p>
         </div>
       </article>
 
@@ -1038,10 +1052,11 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
   <div class="theme-progress" aria-hidden="true"><span id="theme-progress-bar"></span></div>
 </div>
 
-<div class="final-banner" aria-label="Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.">
+<audio id="audio-proverbio" src="assets/asset-36.b64" preload="none"></audio>
+<div class="final-banner" id="final-banner" role="button" tabindex="0" aria-label="Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25. Toca para Escuchar el Proverbio.">
   <div class="final-banner-track" aria-hidden="true">
-    <div class="final-banner-group"><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span></div>
-    <div class="final-banner-group"><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia.</span></div>
+    <div class="final-banner-group"><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span></div>
+    <div class="final-banner-group"><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span></div>
   </div>
 </div>
 
@@ -1702,12 +1717,30 @@ function syncVideoSoundButton(video){
     cardIO.observe(card);
   });
 })();
+
+/* Banner final: al tocar el proverbio se escucha su lectura completa con
+   voz masculina tranquila, sin simbolo ni boton visible; tocar de nuevo
+   lo detiene. */
+var banner=document.getElementById("final-banner"),proverbio=document.getElementById("audio-proverbio");
+if(banner&&proverbio){
+  var toggleProverbio=function(){
+    if(proverbio.paused){
+      document.querySelectorAll("audio").forEach(function(a){if(a!==proverbio&&!a.paused)a.pause();});
+      proverbio.currentTime=0;
+      var p=proverbio.play();if(p&&p.catch)p.catch(function(){});
+    }else{proverbio.pause();proverbio.currentTime=0;}
+  };
+  banner.addEventListener("click",toggleProverbio);
+  banner.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleProverbio();}
+  });
+}
 })();
 </script>
 <script>
 /* Carga los archivos multimedia guardados en assets/ y los coloca en su sitio. */
 (function(){
-var MIMES={"asset-01.b64": "image/jpeg", "asset-02.b64": "audio/mpeg", "asset-03.b64": "image/jpeg", "asset-04.b64": "video/mp4", "asset-05.b64": "audio/mpeg", "asset-06.b64": "image/jpeg", "asset-07.b64": "video/mp4", "asset-08.b64": "audio/mpeg", "asset-09.b64": "video/mp4", "asset-10.b64": "image/jpeg", "asset-11.b64": "audio/mpeg", "asset-12.b64": "image/jpeg", "asset-13.b64": "video/mp4", "asset-14.b64": "audio/mpeg", "asset-15.b64": "image/jpeg", "asset-16.b64": "video/mp4", "asset-17.b64": "audio/mpeg", "asset-18.b64": "image/jpeg", "asset-19.b64": "video/mp4", "asset-20.b64": "audio/mpeg", "asset-21.b64": "image/jpeg", "asset-22.b64": "video/mp4", "asset-23.b64": "audio/mpeg", "asset-24.b64": "image/jpeg", "asset-25.b64": "video/mp4", "asset-26.b64": "audio/mpeg", "asset-27.b64": "image/jpeg", "asset-28.b64": "video/mp4", "asset-29.b64": "audio/mpeg", "asset-30.b64": "image/jpeg", "asset-31.b64": "image/jpeg", "asset-32.b64": "image/jpeg", "asset-33.b64": "image/jpeg", "asset-34.b64": "image/jpeg", "asset-35.b64": "image/jpeg"};
+var MIMES={"asset-01.b64": "image/jpeg", "asset-02.b64": "audio/mpeg", "asset-03.b64": "image/jpeg", "asset-04.b64": "video/mp4", "asset-05.b64": "audio/mpeg", "asset-06.b64": "image/jpeg", "asset-07.b64": "video/mp4", "asset-08.b64": "audio/mpeg", "asset-09.b64": "video/mp4", "asset-10.b64": "image/jpeg", "asset-11.b64": "audio/mpeg", "asset-12.b64": "image/jpeg", "asset-13.b64": "video/mp4", "asset-14.b64": "audio/mpeg", "asset-15.b64": "image/jpeg", "asset-16.b64": "video/mp4", "asset-17.b64": "audio/mpeg", "asset-18.b64": "image/jpeg", "asset-19.b64": "video/mp4", "asset-20.b64": "audio/mpeg", "asset-21.b64": "image/jpeg", "asset-22.b64": "video/mp4", "asset-23.b64": "audio/mpeg", "asset-24.b64": "image/jpeg", "asset-25.b64": "video/mp4", "asset-26.b64": "audio/mpeg", "asset-27.b64": "image/jpeg", "asset-28.b64": "video/mp4", "asset-29.b64": "audio/mpeg", "asset-30.b64": "image/jpeg", "asset-31.b64": "image/jpeg", "asset-32.b64": "image/jpeg", "asset-33.b64": "image/jpeg", "asset-34.b64": "image/jpeg", "asset-35.b64": "image/jpeg", "asset-36.b64": "audio/mpeg"};
 var groups={};
 document.querySelectorAll('[src$=".b64"],[href$=".b64"],[poster$=".b64"],meta[content$=".b64"]').forEach(function(el){
   ['src','href','poster','content'].forEach(function(attr){
