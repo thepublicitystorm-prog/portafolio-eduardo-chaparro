@@ -501,19 +501,22 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
    (la misma de siempre, sin manipular) y ahi si el demas texto tal cual.
    En escritorio la foto queda a la izquierda y el texto a su lado; en movil
    van en ese mismo orden, uno debajo del otro. */
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 34px;padding:22px 10px;background:var(--surface);border:1px solid var(--line2);border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.05);text-align:center;transition:background-color 1.4s ease,border-color 1.4s ease}
-.facts div{min-width:0;padding:2px 14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 34px;padding:22px 10px;background:var(--surface);border:1px solid var(--line2);border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.05);text-align:center;transition:background-color 1.4s ease,border-color 1.4s ease}
+.facts div{min-width:0;padding:2px 14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
 .facts div+div{border-left:1px solid var(--line2)}
-.facts div b{font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.15}
-.facts div span{display:block;margin-top:3px;font-size:.92rem;line-height:1.35}
+.facts div b,.facts div span{font-size:clamp(.8rem,2.6vw,1.35rem);line-height:1.2;max-width:100%;overflow-wrap:break-word}
+.facts div b{display:flex;align-items:center;justify-content:center;min-height:2.4em;font-weight:800;letter-spacing:.01em;color:#d92323}
+.facts div span{display:block;margin-top:4px;font-weight:700;color:#111111}
+html[data-theme="colores"] .facts div:nth-child(1) b,html[data-theme="colores"] .facts div:nth-child(2) b,html[data-theme="colores"] .facts div:nth-child(3) b{color:#d92323}
+html[data-theme="oscuro"] .facts div b{color:#ff6b6b}
+html[data-theme="oscuro"] .facts div span{color:#ffffff}
 .hero-grid{grid-template-columns:.92fr 1.08fr;align-items:start}
 .portrait-zone{width:min(430px,100%)}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:30px}}
 @media(max-width:560px){
   .facts{margin-bottom:26px;padding:16px 2px;border-radius:16px}
   .facts div{padding:2px 6px}
-  .facts div b{font-size:1.04rem}
-  .facts div span{font-size:.78rem}
+  .facts div b,.facts div span{font-size:clamp(.72rem,3.6vw,.95rem)}
 }
 /* Servicios: las 9 tarjetas con el mismo alto; titulo y foto fijos, texto en lectura automatica lenta, boton fijo abajo */
 .svc-card{height:726px}
@@ -648,9 +651,9 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
 <header class="box" id="inicio">
   <div class="wrap">
     <div class="facts">
-      <div><b>25 Años</b><span>de Experiencia</span></div>
-      <div><b>9</b><span>Servicios Profesionales</span></div>
-      <div><b>Horarios</b><span>Flexibles</span></div>
+      <div><b>EXPERIENCIA</b><span>25 Años</span></div>
+      <div><b>SERVICIOS PROFESIONALES</b><span>9</span></div>
+      <div><b>HORARIOS</b><span>Flexibles</span></div>
     </div>
 
     <div class="hero-grid">
