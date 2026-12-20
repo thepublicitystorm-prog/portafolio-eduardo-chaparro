@@ -1827,8 +1827,8 @@ function load(name){
 }
 Object.keys(groups).forEach(function(name){
   var first=groups[name][0][0];
-  if(name==='asset-37.b64'){load(name);}else if(first.tagName==='VIDEO'||first.tagName==='AUDIO'){
-    var target=first.closest('.svc-card')||first;
+  if(name==='asset-37.b64'||name==='asset-02.b64'){load(name);}else if(first.tagName==='VIDEO'||first.tagName==='AUDIO'){
+    var target=first.closest('.svc-card')||first.parentElement||first;
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(name);io.disconnect();}});},{rootMargin:'800px 0px'});
       io.observe(target);
