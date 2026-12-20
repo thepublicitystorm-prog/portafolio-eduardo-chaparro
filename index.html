@@ -1524,15 +1524,49 @@ function syncVideoSoundButton(video){
       }
       if(!playing)restoreSampleVideo();
     }
+    var pendingPlay=false;
     btn.addEventListener("click",function(){
-      if(audio.paused){
-        $$("audio").forEach(function(other){if(other!==audio&&!other.paused)other.pause();});
-        silenceSampleVideo();
+      if(!audio.paused){
+        audio.pause();
+        return;
+      }
+      if(pendingPlay){
+        pendingPlay=false;
+        label.textContent="Escuchar";
+        return;
+      }
+      $$("audio").forEach(function(other){if(other!==audio&&!other.paused)other.pause();});
+      silenceSampleVideo();
+      function playNow(){
         var promise=audio.play();
         if(promise&&promise.catch)promise.catch(function(){setPlaying(false);});
-      }else{
-        audio.pause();
       }
+      /* Nunca reproducir el archivo .b64 en texto: si el cargador aun no
+         lo ha convertido a blob, se espera a que termine y solo entonces
+         se reproduce. Un segundo toque mientras carga cancela la espera. */
+      var src=audio.getAttribute("src")||"";
+      if(/\.b64$/.test(src)){
+        var name=src.split("/").pop();
+        var ready=(window.__assetReady&&window.__assetReady[name])||
+          (window.__loadAsset?window.__loadAsset(name):null);
+        if(ready&&ready.then){
+          pendingPlay=true;
+          label.textContent="Cargando";
+          ready.then(function(){
+            if(!pendingPlay)return;
+            pendingPlay=false;
+            if(/\.b64$/.test(audio.getAttribute("src")||"")){
+              setPlaying(false);
+              return;
+            }
+            playNow();
+          });
+          return;
+        }
+        setPlaying(false);
+        return;
+      }
+      playNow();
     });
     audio.addEventListener("play",function(){setPlaying(true);});
     audio.addEventListener("pause",function(){setPlaying(false);});
@@ -1813,6 +1847,7 @@ document.querySelectorAll('[src$=".b64"],[href$=".b64"],[poster$=".b64"],meta[co
   });
 });
 window.__assetReady=window.__assetReady||{};
+window.__loadAsset=function(name){return groups[name]?load(name):null;};
 function load(name){
   if(groups[name].done)return groups[name].promise;groups[name].done=true;
   groups[name].promise=fetch('assets/'+name).then(function(r){return r.text();}).then(function(t){
