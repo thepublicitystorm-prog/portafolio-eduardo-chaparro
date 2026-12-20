@@ -1705,6 +1705,16 @@ function syncVideoSoundButton(video){
       active=true;
       cardInView=true;
       if(isMorph)visual.classList.add("is-video");
+      var srcNow=video.getAttribute("src")||"";
+      if(/\.b64$/.test(srcNow)&&window.__loadAsset){
+        window.__loadAsset(srcNow.split("/").pop()).then(function(){
+          if(video.dataset.soundOn!=="1")return;
+          if(isMorph)visual.classList.add("is-video");
+          var p2=video.play();
+          if(p2&&p2.catch)p2.catch(function(){});
+        });
+        return;
+      }
       var promise=video.play();
       if(promise&&promise.catch)promise.catch(function(){
         /* Si el navegador no lo deja sonar, queda silenciado pero en
@@ -1737,12 +1747,18 @@ function syncVideoSoundButton(video){
     });
     function ensureLoaded(){
       if(loaded)return;
+      var src=video.getAttribute("src")||"";
+      if(/\.b64$/.test(src)){
+        if(window.__loadAsset){loaded=true;window.__loadAsset(src.split("/").pop());}
+        return;
+      }
       loaded=true;
       video.preload="auto";
       video.load();
     }
     function playNow(){
       if(!active||!cardInView||document.hidden||userPaused)return;
+      if(/\.b64$/.test(video.getAttribute("src")||"")){ensureLoaded();return;}
       if(isMorph)visual.classList.add("is-video");
       if(!video.paused)return;
       var promise=video.play();
@@ -1772,10 +1788,14 @@ function syncVideoSoundButton(video){
     }
     video.addEventListener("canplay",function(){ready=true;playNow();});
     video.addEventListener("error",function(){
+      if(/\.b64$/.test(video.getAttribute("src")||""))return;
       ready=false;
       if(isMorph)visual.classList.remove("is-video");
       pauseOwn();
     },true);
+    video.addEventListener("playing",function(){
+      if(isMorph&&active&&cardInView)visual.classList.add("is-video");
+    });
     video.addEventListener("play",function(){if(!isMorph)userPaused=false;});
     video.addEventListener("pause",function(){
       if(ownPause){ownPause=false;return;}
