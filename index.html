@@ -1093,6 +1093,43 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
 </div>
 
 <script>
+/* Carga los archivos multimedia guardados en assets/ y los coloca en su sitio. */
+(function(){
+var MIMES={"asset-01.b64": "image/jpeg", "asset-02.b64": "audio/mpeg", "asset-03.b64": "image/jpeg", "asset-04.b64": "video/mp4", "asset-05.b64": "audio/mpeg", "asset-06.b64": "image/jpeg", "asset-07.b64": "video/mp4", "asset-08.b64": "audio/mpeg", "asset-09.b64": "video/mp4", "asset-10.b64": "image/jpeg", "asset-11.b64": "audio/mpeg", "asset-12.b64": "image/jpeg", "asset-13.b64": "video/mp4", "asset-14.b64": "audio/mpeg", "asset-15.b64": "image/jpeg", "asset-16.b64": "video/mp4", "asset-17.b64": "audio/mpeg", "asset-18.b64": "image/jpeg", "asset-19.b64": "video/mp4", "asset-20.b64": "audio/mpeg", "asset-21.b64": "image/jpeg", "asset-22.b64": "video/mp4", "asset-23.b64": "audio/mpeg", "asset-24.b64": "image/jpeg", "asset-25.b64": "video/mp4", "asset-26.b64": "audio/mpeg", "asset-27.b64": "image/jpeg", "asset-28.b64": "video/mp4", "asset-29.b64": "audio/mpeg", "asset-30.b64": "image/jpeg", "asset-31.b64": "image/jpeg", "asset-32.b64": "image/jpeg", "asset-33.b64": "image/jpeg", "asset-34.b64": "image/jpeg", "asset-35.b64": "image/jpeg", "asset-37.b64": "audio/mpeg"};
+var groups={};
+document.querySelectorAll('[src$=".b64"],[href$=".b64"],[poster$=".b64"],meta[content$=".b64"]').forEach(function(el){
+  ['src','href','poster','content'].forEach(function(attr){
+    var v=el.getAttribute(attr);
+    if(v&&/\.b64$/.test(v)){var k=v.split('/').pop();(groups[k]=groups[k]||[]).push([el,attr]);}
+  });
+});
+window.__assetReady=window.__assetReady||{};
+window.__loadAsset=function(name){return groups[name]?load(name):null;};
+function load(name){
+  if(groups[name].done)return groups[name].promise;groups[name].done=true;
+  groups[name].promise=fetch('assets/'+name).then(function(r){return r.text();}).then(function(t){
+    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([bytes],{type:MIMES[name]||'application/octet-stream'}));
+    groups[name].forEach(function(pair){pair[0].setAttribute(pair[1],url);
+      if(pair[1]==='src'&&(pair[0].tagName==='VIDEO'||pair[0].tagName==='AUDIO'))pair[0].load();});
+  }).catch(function(){groups[name].done=false;delete window.__assetReady[name];});
+  window.__assetReady[name]=groups[name].promise;
+  return groups[name].promise;
+}
+Object.keys(groups).forEach(function(name){
+  var first=groups[name][0][0];
+  if(name==='asset-37.b64'||name==='asset-02.b64'){load(name);}else if(first.tagName==='VIDEO'||first.tagName==='AUDIO'){
+    var target=first.closest('.svc-card')||first.parentElement||first;
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(name);io.disconnect();}});},{rootMargin:'800px 0px'});
+      io.observe(target);
+    }else load(name);
+  }else load(name);
+});
+})();
+</script>
+<script>
 (function(){
 "use strict";
 var WA="34610735953";
@@ -1525,6 +1562,7 @@ function syncVideoSoundButton(video){
       if(!playing)restoreSampleVideo();
     }
     var pendingPlay=false;
+    var pendingToken=0;
     btn.addEventListener("click",function(){
       if(!audio.paused){
         audio.pause();
@@ -1532,6 +1570,7 @@ function syncVideoSoundButton(video){
       }
       if(pendingPlay){
         pendingPlay=false;
+        pendingToken++;
         label.textContent="Escuchar";
         return;
       }
@@ -1547,23 +1586,35 @@ function syncVideoSoundButton(video){
       var src=audio.getAttribute("src")||"";
       if(/\.b64$/.test(src)){
         var name=src.split("/").pop();
-        var ready=(window.__assetReady&&window.__assetReady[name])||
-          (window.__loadAsset?window.__loadAsset(name):null);
-        if(ready&&ready.then){
-          pendingPlay=true;
-          label.textContent="Cargando";
-          ready.then(function(){
-            if(!pendingPlay)return;
+        /* Un solo toque basta en cualquier momento: si el cargador aun
+           no se ha ejecutado (el boton ya existe pero __loadAsset no),
+           se muestra Cargando y se espera a que aparezca y termine;
+           si una descarga falla, se reintenta. Nunca se abandona el
+           toque en silencio. Un segundo toque cancela la espera. */
+        pendingPlay=true;
+        label.textContent="Cargando";
+        var token=++pendingToken;
+        var deadline=Date.now()+30000;
+        (function waitReady(){
+          if(!pendingPlay||token!==pendingToken)return;
+          if(!/\.b64$/.test(audio.getAttribute("src")||"")){
             pendingPlay=false;
-            if(/\.b64$/.test(audio.getAttribute("src")||"")){
-              setPlaying(false);
-              return;
-            }
             playNow();
-          });
-          return;
-        }
-        setPlaying(false);
+            return;
+          }
+          if(Date.now()>deadline){
+            pendingPlay=false;
+            setPlaying(false);
+            return;
+          }
+          var ready=(window.__assetReady&&window.__assetReady[name])||
+            (window.__loadAsset?window.__loadAsset(name):null);
+          if(ready&&ready.then){
+            ready.then(function(){setTimeout(waitReady,150);});
+            return;
+          }
+          setTimeout(waitReady,50);
+        })();
         return;
       }
       playNow();
@@ -1833,43 +1884,6 @@ if(banner&&proverbio){
     if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleProverbio();}
   });
 }
-})();
-</script>
-<script>
-/* Carga los archivos multimedia guardados en assets/ y los coloca en su sitio. */
-(function(){
-var MIMES={"asset-01.b64": "image/jpeg", "asset-02.b64": "audio/mpeg", "asset-03.b64": "image/jpeg", "asset-04.b64": "video/mp4", "asset-05.b64": "audio/mpeg", "asset-06.b64": "image/jpeg", "asset-07.b64": "video/mp4", "asset-08.b64": "audio/mpeg", "asset-09.b64": "video/mp4", "asset-10.b64": "image/jpeg", "asset-11.b64": "audio/mpeg", "asset-12.b64": "image/jpeg", "asset-13.b64": "video/mp4", "asset-14.b64": "audio/mpeg", "asset-15.b64": "image/jpeg", "asset-16.b64": "video/mp4", "asset-17.b64": "audio/mpeg", "asset-18.b64": "image/jpeg", "asset-19.b64": "video/mp4", "asset-20.b64": "audio/mpeg", "asset-21.b64": "image/jpeg", "asset-22.b64": "video/mp4", "asset-23.b64": "audio/mpeg", "asset-24.b64": "image/jpeg", "asset-25.b64": "video/mp4", "asset-26.b64": "audio/mpeg", "asset-27.b64": "image/jpeg", "asset-28.b64": "video/mp4", "asset-29.b64": "audio/mpeg", "asset-30.b64": "image/jpeg", "asset-31.b64": "image/jpeg", "asset-32.b64": "image/jpeg", "asset-33.b64": "image/jpeg", "asset-34.b64": "image/jpeg", "asset-35.b64": "image/jpeg", "asset-37.b64": "audio/mpeg"};
-var groups={};
-document.querySelectorAll('[src$=".b64"],[href$=".b64"],[poster$=".b64"],meta[content$=".b64"]').forEach(function(el){
-  ['src','href','poster','content'].forEach(function(attr){
-    var v=el.getAttribute(attr);
-    if(v&&/\.b64$/.test(v)){var k=v.split('/').pop();(groups[k]=groups[k]||[]).push([el,attr]);}
-  });
-});
-window.__assetReady=window.__assetReady||{};
-window.__loadAsset=function(name){return groups[name]?load(name):null;};
-function load(name){
-  if(groups[name].done)return groups[name].promise;groups[name].done=true;
-  groups[name].promise=fetch('assets/'+name).then(function(r){return r.text();}).then(function(t){
-    var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
-    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-    var url=URL.createObjectURL(new Blob([bytes],{type:MIMES[name]||'application/octet-stream'}));
-    groups[name].forEach(function(pair){pair[0].setAttribute(pair[1],url);
-      if(pair[1]==='src'&&(pair[0].tagName==='VIDEO'||pair[0].tagName==='AUDIO'))pair[0].load();});
-  }).catch(function(){});
-  window.__assetReady[name]=groups[name].promise;
-  return groups[name].promise;
-}
-Object.keys(groups).forEach(function(name){
-  var first=groups[name][0][0];
-  if(name==='asset-37.b64'||name==='asset-02.b64'){load(name);}else if(first.tagName==='VIDEO'||first.tagName==='AUDIO'){
-    var target=first.closest('.svc-card')||first.parentElement||first;
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(name);io.disconnect();}});},{rootMargin:'800px 0px'});
-      io.observe(target);
-    }else load(name);
-  }else load(name);
-});
 })();
 </script>
 </body>
