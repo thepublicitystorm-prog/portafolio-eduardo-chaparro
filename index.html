@@ -615,6 +615,11 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
 .final-banner.is-playing .final-banner-group span{font-weight:700}
 @media print{.final-banner{display:none!important}}
 
+.work-acc{width:100%;background:none;border:0;cursor:pointer;font:inherit;text-align:left;padding:0}
+.work-acc::after{order:2}
+.work-acc-arrow{order:3;font-size:1.15rem;line-height:1;transition:transform .25s ease}
+.work-acc[aria-expanded="true"] .work-acc-arrow{transform:rotate(180deg)}
+#indigo-menus-panel[hidden]{display:none}
 </style>
 <noscript><style>.card-scroll{overflow-y:auto}</style></noscript>
 </head>
@@ -897,8 +902,8 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
       <p>Los Menús y las Fotos Son el Resultado de mi Diseño Gráfico y de mis Servicios. Cada Proyecto Muestra una Aplicación Concreta: Esto es lo que Puedo Hacer por Ti.</p>
     </div>
 
-    <p class="work-label">Diseño Gráfico · Menús INDIGO FOOD</p>
-    <div class="menu-grid">
+    <button type="button" class="work-label work-acc" id="indigo-menus-toggle" aria-expanded="false" aria-controls="indigo-menus-panel"><span>Diseño Gráfico · Menús INDIGO FOOD</span><span class="work-acc-arrow" aria-hidden="true">▾</span></button>
+    <div class="menu-grid" id="indigo-menus-panel" hidden>
       <article class="menu-card">
         <h3>INDIGO FOOD · Edición Especial</h3>
         <img decoding="async" src="assets/asset-30.b64" alt="Menú del día de INDIGO FOOD en edición especial de fútbol colombiano, diseñado por Eduardo Chaparro" loading="lazy">
@@ -1905,6 +1910,9 @@ if(banner&&proverbio){
   });
 }
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('indigo-menus-toggle'),panel=document.getElementById('indigo-menus-panel');if(!b||!panel)return;b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));panel.hidden=open;});})();
 </script>
 </body>
 </html>
