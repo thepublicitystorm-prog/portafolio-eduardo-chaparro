@@ -615,11 +615,17 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
 .final-banner.is-playing .final-banner-group span{font-weight:700}
 @media print{.final-banner{display:none!important}}
 
-.work-acc{width:100%;background:none;border:0;cursor:pointer;font:inherit;text-align:left;padding:0}
+.work-acc{width:100%;background:none;border:0;cursor:pointer;font:inherit;text-align:left;padding:0;flex-wrap:wrap}
 .work-acc::after{order:2}
-.work-acc-arrow{order:3;font-size:1.15rem;line-height:1;transition:transform .25s ease}
+.work-acc-cta{order:3;flex:none;display:inline-flex;align-items:center;gap:8px;background:#ffd23f;color:#14151f;font-size:1rem;font-weight:800;letter-spacing:.02em;text-transform:none;padding:12px 22px;border-radius:999px;border:3px solid #14151f;box-shadow:0 4px 0 #14151f;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.work-acc:hover .work-acc-cta,.work-acc:focus-visible .work-acc-cta{background:#ff4f7b;color:#fff;transform:translateY(-2px);box-shadow:0 6px 0 #14151f}
+.work-acc[aria-expanded="true"] .work-acc-cta{background:#35e0ff;color:#14151f}
+.work-acc-arrow{font-size:1.25rem;line-height:1;transition:transform .25s ease}
 .work-acc[aria-expanded="true"] .work-acc-arrow{transform:rotate(180deg)}
-#indigo-menus-panel[hidden]{display:none}
+.work-acc .cta-open{display:none}
+.work-acc[aria-expanded="true"] .cta-closed{display:none}
+.work-acc[aria-expanded="true"] .cta-open{display:inline}
+#indigo-menus-panel[hidden],#foto-panel[hidden],#web-panel[hidden]{display:none}
 </style>
 <noscript><style>.card-scroll{overflow-y:auto}</style></noscript>
 </head>
@@ -902,7 +908,7 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
       <p>Los Menús y las Fotos Son el Resultado de mi Diseño Gráfico y de mis Servicios. Cada Proyecto Muestra una Aplicación Concreta: Esto es lo que Puedo Hacer por Ti.</p>
     </div>
 
-    <button type="button" class="work-label work-acc" id="indigo-menus-toggle" aria-expanded="false" aria-controls="indigo-menus-panel"><span>Diseño Gráfico · Menús INDIGO FOOD</span><span class="work-acc-arrow" aria-hidden="true">▾</span></button>
+    <button type="button" class="work-label work-acc" id="indigo-menus-toggle" aria-expanded="false" aria-controls="indigo-menus-panel"><span>Diseño Gráfico · Menús INDIGO FOOD</span><span class="work-acc-cta"><span class="cta-closed">Ver muestras</span><span class="cta-open">Ocultar</span><span class="work-acc-arrow" aria-hidden="true">▾</span></span></button>
     <div class="menu-grid" id="indigo-menus-panel" hidden>
       <article class="menu-card">
         <h3>INDIGO FOOD · Edición Especial</h3>
@@ -916,8 +922,8 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
       </article>
     </div>
 
-    <p class="work-label">Estudio Fotográfico · Antes Y Después</p>
-    <div class="ba-grid">
+    <button type="button" class="work-label work-acc" id="foto-toggle" aria-expanded="false" aria-controls="foto-panel"><span>Estudio Fotográfico · Antes Y Después</span><span class="work-acc-cta"><span class="cta-closed">Ver muestras</span><span class="cta-open">Ocultar</span><span class="work-acc-arrow" aria-hidden="true">▾</span></span></button>
+    <div class="ba-grid" id="foto-panel" hidden>
       <article class="ba-card">
         <h3>Muestra 01 · De Blanco Y Negro A Color</h3>
         <div class="ba">
@@ -953,7 +959,8 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
       </div>
       <p>Trabajos Reales, en Línea y Funcionando. Toca un Proyecto y Conócelo Tal como lo Ve el Cliente: Así Puede Verse el Tuyo.</p>
     </div>
-    <div class="web-list">
+    <button type="button" class="work-label work-acc" id="web-toggle" aria-expanded="false" aria-controls="web-panel"><span>Proyectos En Línea · Muestras</span><span class="work-acc-cta"><span class="cta-closed">Ver muestras</span><span class="cta-open">Ocultar</span><span class="work-acc-arrow" aria-hidden="true">▾</span></span></button>
+    <div class="web-list" id="web-panel" hidden>
       <a class="web-row" href="https://nexfood24horas.com" target="_blank" rel="noopener">
         <div class="web-main"><h3>NexFood 24 Horas</h3><p>Tienda y Menú Digital con Pedidos en Línea, Funcionando Hoy.</p></div>
         <span class="go">nexfood24horas.com →</span>
@@ -1912,7 +1919,7 @@ if(banner&&proverbio){
 })();
 </script>
 <script>
-(function(){var b=document.getElementById('indigo-menus-toggle'),panel=document.getElementById('indigo-menus-panel');if(!b||!panel)return;b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));panel.hidden=open;});})();
+(function(){document.querySelectorAll('.work-acc').forEach(function(b){var panel=document.getElementById(b.getAttribute('aria-controls'));if(!panel)return;b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));panel.hidden=open;});});})();
 </script>
 </body>
 </html>
