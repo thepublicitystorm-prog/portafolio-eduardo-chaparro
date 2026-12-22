@@ -626,6 +626,43 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
 .work-acc[aria-expanded="true"] .cta-closed{display:none}
 .work-acc[aria-expanded="true"] .cta-open{display:inline}
 #indigo-menus-panel[hidden],#foto-panel[hidden],#web-panel[hidden]{display:none}
+
+/* ===== Tarjetas informativas Premium Dark Corporate (componente .pdc) ===== */
+.facts.pdc{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0 0 36px;padding:26px;background:#080F20;border:1px solid rgba(148,178,255,.16);border-radius:28px;box-shadow:0 30px 70px rgba(4,10,28,.45),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;text-align:center}
+.facts.pdc::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 220px at 18% 0%,rgba(212,175,55,.14),transparent 60%),radial-gradient(520px 240px at 50% 0%,rgba(59,130,246,.16),transparent 60%),radial-gradient(520px 220px at 84% 0%,rgba(16,185,129,.13),transparent 60%);pointer-events:none;animation:pdcGlow 7s ease-in-out infinite alternate}
+@keyframes pdcGlow{from{opacity:.55}to{opacity:1}}
+.pdc-card{--pdc-accent:#d4af37;--pdc-soft:rgba(212,175,55,.35);position:relative;min-width:0;padding:34px 18px 30px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 55%),linear-gradient(180deg,#101c38,#0a1428);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.09);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;opacity:0;transform:translateY(22px)}
+.pdc-card::before{content:"";position:absolute;top:0;left:18%;right:18%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--pdc-accent),transparent);opacity:.9}
+.pdc-card--gold{--pdc-accent:#d4af37;--pdc-soft:rgba(212,175,55,.35)}
+.pdc-card--blue{--pdc-accent:#4f8cff;--pdc-soft:rgba(79,140,255,.35)}
+.pdc-card--green{--pdc-accent:#2fbf8f;--pdc-soft:rgba(47,191,143,.35)}
+.pdc.is-in .pdc-card{animation:pdcIn .8s cubic-bezier(.2,.7,.2,1) forwards}
+.pdc.is-in .pdc-card:nth-child(2){animation-delay:.14s}
+.pdc.is-in .pdc-card:nth-child(3){animation-delay:.28s}
+@keyframes pdcIn{to{opacity:1;transform:translateY(0)}}
+@media(hover:hover){.pdc-card:hover{transform:translateY(-6px);border-color:var(--pdc-soft);box-shadow:0 26px 52px rgba(0,0,0,.5),0 0 0 1px var(--pdc-soft),0 12px 34px var(--pdc-soft)}}
+.pdc-icon{width:46px;height:46px;display:grid;place-items:center;color:var(--pdc-accent);border:1px solid var(--pdc-soft);border-radius:50%;background:rgba(255,255,255,.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 20px rgba(0,0,0,.35)}
+.pdc-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pdc.is-in .pdc-icon svg{animation:pdcIcon 3.2s ease-in-out infinite}
+@keyframes pdcIcon{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.pdc-card .pdc-title{display:block;min-height:2.6em;font-size:clamp(.72rem,1.15vw,.86rem);font-weight:700;letter-spacing:.22em;line-height:1.35;color:rgba(226,235,255,.78);text-transform:uppercase;max-width:100%;overflow-wrap:break-word}
+.pdc-card .pdc-value{display:flex;align-items:baseline;justify-content:center;gap:.14em;margin:0;font-weight:900;line-height:.95;color:#f5f8ff;letter-spacing:-.02em;max-width:100%}
+.pdc-num{font-size:clamp(3.4rem,6.2vw,5.2rem);background:linear-gradient(180deg,#ffffff,var(--pdc-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pdc-unit{font-size:clamp(1rem,1.8vw,1.35rem);font-weight:800;letter-spacing:.14em;color:var(--pdc-accent);text-transform:uppercase}
+.pdc-word{font-size:clamp(1.7rem,3.4vw,2.7rem);font-weight:900;letter-spacing:.04em;background:linear-gradient(180deg,#ffffff,var(--pdc-accent));-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:break-word}
+.pdc-rule{width:44px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--pdc-accent),transparent);opacity:.85}
+@media(max-width:700px){
+ .facts.pdc{grid-template-columns:1fr;gap:14px;padding:18px;border-radius:24px}
+ .pdc-card{padding:26px 16px 24px}
+ .pdc-card .pdc-title{min-height:0;font-size:.78rem;letter-spacing:.2em}
+ .pdc-num{font-size:clamp(3.2rem,16vw,4.4rem)}
+ .pdc-word{font-size:clamp(1.9rem,9vw,2.6rem)}
+}
+@media(prefers-reduced-motion:reduce){
+ .facts.pdc::before,.pdc.is-in .pdc-icon svg{animation:none}
+ .pdc-card{opacity:1;transform:none;transition:none}
+ .pdc.is-in .pdc-card{animation:none}
+}
 </style>
 <noscript><style>.card-scroll{overflow-y:auto}</style></noscript>
 </head>
@@ -668,10 +705,25 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
 <!-- 1 · SOBRE MI -->
 <header class="box" id="inicio">
   <div class="wrap">
-    <div class="facts">
-      <div><b>EXPERIENCIA</b><span>25 Años</span></div>
-      <div><b>SERVICIOS PROFESIONALES</b><span>9</span></div>
-      <div><b>HORARIOS</b><span>Flexibles</span></div>
+    <div class="facts pdc" role="list" aria-label="Datos profesionales">
+      <article class="pdc-card pdc-card--gold" role="listitem">
+        <span class="pdc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-2.6L17 21l-1.5-7.5"/></svg></span>
+        <span class="pdc-title">EXPERIENCIA</span>
+        <span class="pdc-rule" aria-hidden="true"></span>
+        <p class="pdc-value"><span class="pdc-num" data-pdc-count="25">25</span><span class="pdc-unit">AÑOS</span></p>
+      </article>
+      <article class="pdc-card pdc-card--blue" role="listitem">
+        <span class="pdc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+        <span class="pdc-title">SERVICIOS PROFESIONALES</span>
+        <span class="pdc-rule" aria-hidden="true"></span>
+        <p class="pdc-value"><span class="pdc-num" data-pdc-count="9">9</span></p>
+      </article>
+      <article class="pdc-card pdc-card--green" role="listitem">
+        <span class="pdc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <span class="pdc-title">HORARIOS</span>
+        <span class="pdc-rule" aria-hidden="true"></span>
+        <p class="pdc-value"><span class="pdc-word">FLEXIBLES</span></p>
+      </article>
     </div>
 
     <div class="hero-grid">
@@ -1920,6 +1972,27 @@ if(banner&&proverbio){
 </script>
 <script>
 (function(){document.querySelectorAll('.work-acc').forEach(function(b){var panel=document.getElementById(b.getAttribute('aria-controls'));if(!panel)return;b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));panel.hidden=open;});});})();
+</script>
+
+<script>
+(function(){
+  var box=document.querySelector('.facts.pdc');if(!box)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function finish(){box.classList.add('is-in');box.querySelectorAll('[data-pdc-count]').forEach(function(el){el.textContent=el.getAttribute('data-pdc-count');});}
+  if(reduced||!('IntersectionObserver' in window)){finish();return;}
+  var done=false;
+  function run(){
+    if(done)return;done=true;box.classList.add('is-in');
+    box.querySelectorAll('[data-pdc-count]').forEach(function(el){
+      var target=parseInt(el.getAttribute('data-pdc-count'),10),start=null,dur=1300;
+      el.textContent='0';
+      function step(ts){if(!start)start=ts;var t=Math.min((ts-start)/dur,1);var e=1-Math.pow(1-t,3);el.textContent=String(Math.round(target*e));if(t<1)requestAnimationFrame(step);else el.textContent=String(target);}
+      requestAnimationFrame(step);
+    });
+  }
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){run();io.disconnect();}});},{threshold:.25});
+  io.observe(box);
+})();
 </script>
 </body>
 </html>
