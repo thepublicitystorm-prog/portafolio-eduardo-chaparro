@@ -1503,13 +1503,13 @@ if(copyBtn&&navigator.clipboard&&navigator.clipboard.writeText){
     });
   });
 }else if(copyBtn){copyBtn.style.display="none";}
-/* Fondo vivo: Blanco → Color → Zafiro, cambio automático cada minuto con fundido
-   solo hasta que la persona elige un modo: su elección se recuerda (perfil-theme)
-   y ya no rota. Un valor antiguo "oscuro" se migra a "zafiro". Se pausa si la
-   pestaña está oculta, si está escribiendo o viendo vídeo, y no rota con movimiento reducido. */
+/* Fondo vivo: Blanco → Color → Zafiro, cambio automático cada 30 segundos con fundido.
+   El toque manual aplica al instante, recuerda la elección (perfil-theme) y el ciclo
+   automático continúa desde ese modo. Un valor antiguo "oscuro" se migra a "zafiro".
+   Se pausa si la pestaña está oculta, si está escribiendo o viendo vídeo, y no rota
+   con movimiento reducido. */
 var THEMES=["blanco","colores","zafiro"];
-var themeManual=false;
-var THEME_MS=60000;
+var THEME_MS=30000;
 var themeMeta=document.querySelector('meta[name="theme-color"]');
 var themeBar=$("#theme-progress-bar");
 var themeButtons=$$("[data-set-theme]");
@@ -1523,8 +1523,7 @@ function setTheme(name,manual){
   if(themeMeta)themeMeta.setAttribute("content",name==="zafiro"?"#dbeafe":name==="blanco"?"#ffffff":"#fff8ec");
   themeStart=Date.now();
   if(themeBar)themeBar.style.width="0%";
-  if(manual){themeManual=true;try{localStorage.setItem("perfil-theme",name);}catch(e){}
-    if(themeBar&&themeBar.parentNode)themeBar.parentNode.style.display="none";}
+  if(manual){try{localStorage.setItem("perfil-theme",name);}catch(e){}}
 }
 themeButtons.forEach(function(b){
   b.addEventListener("click",function(){setTheme(b.getAttribute("data-set-theme"),true);});
@@ -1548,7 +1547,6 @@ if(reduceMotion){
   if(themeBar)themeBar.parentNode.style.display="none";
 }else{
   setInterval(function(){
-    if(themeManual)return;
     var elapsed=Date.now()-themeStart;
     if(themeBar)themeBar.style.width=Math.min(100,elapsed/THEME_MS*100)+"%";
     if(elapsed>=THEME_MS){
