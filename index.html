@@ -754,15 +754,17 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
 </div>
 <script>
 /* Intro de idioma: solo en la primera visita sin idioma guardado;
-   con ?lang= o idioma ya elegido se entra directo al perfil. */
+   con ?lang= o idioma ya elegido se entra directo al perfil.
+   Excepción de prueba: ?intro=1 fuerza la intro con banderas aunque
+   ya haya idioma guardado, para poder verla y revisarla. */
 (function(){
   var intro=document.getElementById("intro-lang");
   if(!intro)return;
-  var q=null,saved=null;
-  try{q=new URLSearchParams(location.search).get("lang");}catch(e){}
+  var q=null,saved=null,force=false;
+  try{var params=new URLSearchParams(location.search);q=params.get("lang");force=params.get("intro")==="1";}catch(e){}
   try{saved=localStorage.getItem("perfil-lang");}catch(e){}
   var valid=function(v){return v==="fr"||v==="en"||v==="es";};
-  if(valid(q)||valid(saved))return;
+  if(!force&&(valid(q)||valid(saved)))return;
   var nav=(navigator.language||"es").slice(0,2).toLowerCase();
   var detected=valid(nav)?nav:"es";
   var greet={es:"¡Bienvenido!",en:"Welcome!",fr:"Bienvenue !"};
