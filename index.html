@@ -599,10 +599,11 @@ html[data-theme="zafiro"] .facts div span{color:#3d5280}
    ondas) cuando suena — sin palabra, para no confundirlo con el botón
    Escuchar de la sección de lectura. */
 .svc-visual.video{position:relative}
-.video-sound{position:absolute;right:10px;top:10px;z-index:4;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.45);background:rgba(3,7,18,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.22);transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.video-sound{position:absolute;right:10px;top:10px;z-index:4;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:2px solid var(--accent);background:rgba(3,7,18,.62);animation:cs-listen-pulse 2.2s ease-in-out infinite;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.22);transition:background-color .2s ease,border-color .2s ease,color .2s ease}
 .video-sound:hover{border-color:#fff}
 .video-sound svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.video-sound.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.video-sound.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);animation:none}
+@media (prefers-reduced-motion:reduce){.video-sound{animation:none}}
 @media (prefers-reduced-motion:reduce){.svc-visual.morph>video,.svc-visual.morph .video-sound{display:none}}
 @media print{.svc-visual.morph>video{display:none!important}.cs-pill,.cs-listen,.video-sound{display:none!important}.card-scroll{overflow:visible!important;height:auto!important;-webkit-mask-image:none!important;mask-image:none!important}.svc-card{height:auto!important}body::before,.theme-foot,.burger,.mobile-menu{display:none!important}html,body,.box{background:#fff!important;color:#111!important;box-shadow:none!important}nav{position:static;background:#fff!important}h1,h2,h3,p,a,span,b{color:#111!important}}
 
@@ -613,7 +614,10 @@ html[data-theme="zafiro"] .facts div span{color:#3d5280}
 .final-banner-group{display:flex;flex:none}
 .final-banner-group span{flex:none;white-space:nowrap;padding-right:28px;font-family:Arial,Helvetica,sans-serif;font-size:3pt;font-weight:400;line-height:1.6;letter-spacing:.02em;color:var(--ink2);transition:color 1.4s ease}
 @keyframes final-banner-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.final-banner.is-playing{background:var(--surface2)}
+.final-banner{animation:final-banner-pulse 2.2s ease-in-out infinite}
+@keyframes final-banner-pulse{0%,100%{box-shadow:inset 0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}50%{box-shadow:inset 0 2px 0 0 var(--accent),inset 0 0 18px color-mix(in srgb,var(--accent) 22%,transparent)}}
+.final-banner.is-playing{background:var(--surface2);animation:none}
+@media (prefers-reduced-motion:reduce){.final-banner{animation:none}}
 .final-banner.is-playing .final-banner-track{animation-play-state:paused}
 .final-banner.is-playing .final-banner-group span{font-weight:700}
 @media print{.final-banner{display:none!important}}
