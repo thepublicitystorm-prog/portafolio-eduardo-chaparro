@@ -676,87 +676,156 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
 .navlinks{margin-left:0}
 @media(max-width:760px){.lang-switch button{padding:6px 8px;font-size:.74rem}}
 
-/* Intro de idioma «Tres banderas, una puerta»: pre-presentación breve en la
-   identidad Premium Dark Corporate; solo primera visita sin idioma guardado. */
+/* ===== Intro PREMIUM DIGITAL EXPERIENCE (rediseño orden maestra) =====
+   Azul noche / negro azulado / dorado champán / violeta sutil / cristal.
+   Solo pantalla de inicio; interior del perfil intacto. */
 .intro-lang{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
-  padding:24px 18px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;
-  background:radial-gradient(ellipse at 82% 4%,rgba(119,87,220,.28),transparent 42%),
-    radial-gradient(ellipse at 8% 30%,rgba(40,181,212,.16),transparent 38%),
-    linear-gradient(160deg,#0a1128 0%,#030712 58%,#06164d 130%);
-  color:#f4f7ff;text-align:center;transition:opacity .5s ease,transform .5s ease}
+  height:100dvh;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));
+  overflow:hidden;color:#f4f7ff;text-align:center;
+  background:
+    radial-gradient(ellipse 70% 45% at 85% -5%,rgba(124,93,250,.20),transparent 60%),
+    radial-gradient(ellipse 60% 40% at 5% 105%,rgba(212,175,55,.10),transparent 60%),
+    radial-gradient(ellipse 55% 38% at 50% 38%,rgba(23,58,140,.35),transparent 70%),
+    linear-gradient(165deg,#050b1f 0%,#02040c 52%,#071233 100%);
+  background-size:160% 160%,160% 160%,160% 160%,100% 100%;
+  animation:intro-bg 18s ease-in-out infinite alternate;
+  transition:opacity .55s ease,transform .55s ease}
 .intro-lang[hidden]{display:none}
-.intro-lang.is-leaving{opacity:0;transform:translateY(-26px);pointer-events:none}
-.intro-lang::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(118,228,255,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(118,228,255,.045) 1px,transparent 1px);
-  background-size:42px 42px;mask-image:radial-gradient(ellipse at 50% 42%,#000 30%,transparent 78%)}
-.intro-in{position:relative;width:min(680px,100%);margin:auto}
-.intro-name{font-size:clamp(1.7rem,6vw,2.9rem);font-weight:800;letter-spacing:.01em;line-height:1.15;
-  background:linear-gradient(100deg,#f6d98a,#d4af37 45%,#fff3cf 70%,#d4af37);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 14px rgba(212,175,55,.35));
+.intro-lang.is-leaving{opacity:0;transform:translateY(-28px) scale(.995);pointer-events:none}
+/* partículas luminosas lentas (dos capas, sin JS) */
+.intro-lang::before,.intro-lang::after{content:"";position:absolute;inset:-12%;pointer-events:none;
+  background-repeat:repeat;will-change:transform}
+.intro-lang::before{background-size:190px 190px;opacity:.55;
+  background-image:
+    radial-gradient(1.6px 1.6px at 24px 38px,rgba(246,217,138,.9),transparent 60%),
+    radial-gradient(1.2px 1.2px at 118px 92px,rgba(190,214,255,.85),transparent 60%),
+    radial-gradient(1px 1px at 66px 152px,rgba(255,255,255,.7),transparent 60%),
+    radial-gradient(1.4px 1.4px at 164px 168px,rgba(196,181,253,.75),transparent 60%);
+  animation:intro-drift 46s linear infinite}
+.intro-lang::after{background-size:270px 270px;opacity:.35;
+  background-image:
+    radial-gradient(2px 2px at 70px 60px,rgba(246,217,138,.8),transparent 60%),
+    radial-gradient(1.3px 1.3px at 205px 180px,rgba(190,214,255,.8),transparent 60%),
+    radial-gradient(1px 1px at 140px 245px,rgba(255,255,255,.65),transparent 60%);
+  animation:intro-drift 70s linear infinite reverse}
+.intro-in{position:relative;z-index:1;width:min(640px,100%);margin:auto;
+  padding:clamp(20px,4.5vh,38px) clamp(16px,4vw,40px) clamp(18px,3.5vh,30px);
+  border-radius:28px;border:1px solid rgba(246,217,138,.20);
+  background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.028) 55%,rgba(124,93,250,.05));
+  backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16),0 0 60px rgba(23,58,140,.25);
+  animation:intro-panel .7s cubic-bezier(.22,.8,.3,1) both}
+.intro-mono{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:1.05rem;font-weight:800;letter-spacing:.14em;color:#f6d98a;
+  border:1px solid rgba(246,217,138,.55);
+  background:radial-gradient(circle at 32% 28%,rgba(246,217,138,.22),rgba(255,255,255,.04) 60%);
+  box-shadow:0 0 0 5px rgba(246,217,138,.06),0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3);
   animation:intro-rise .6s ease both}
-.intro-welcome{margin-top:12px;font-size:clamp(1rem,3.4vw,1.2rem);font-weight:600;color:#e8eefc;
-  animation:intro-rise .6s ease .35s both}
-.intro-choose{margin-top:6px;font-size:.95rem;color:#aebadd;animation:intro-rise .6s ease .5s both}
-.intro-flags{display:flex;gap:14px;justify-content:center;margin-top:28px;flex-wrap:wrap}
-.intro-flag{flex:1 1 150px;max-width:200px;min-height:132px;padding:18px 12px 14px;border-radius:20px;
-  border:1px solid rgba(255,255,255,.22);color:#f4f7ff;
-  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+.intro-name{font-size:clamp(1.45rem,6.2vw,2.55rem);font-weight:800;letter-spacing:.045em;line-height:1.18;
+  text-transform:uppercase;
+  background:linear-gradient(100deg,#c9a24b,#f6d98a 32%,#fff3cf 50%,#e8c877 68%,#c9a24b);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 16px rgba(212,175,55,.30));
+  animation:intro-rise .65s ease .12s both,intro-shine 7s ease-in-out 1.2s infinite}
+.intro-line{width:min(300px,62%);height:1px;margin:16px auto 0;position:relative;overflow:visible;
+  background:linear-gradient(90deg,transparent,rgba(246,217,138,.85),transparent);
+  animation:intro-rise .6s ease .3s both}
+.intro-line::after{content:"";position:absolute;top:-1.5px;left:0;width:64px;height:4px;border-radius:4px;
+  background:radial-gradient(ellipse,rgba(255,243,207,.95),transparent 70%);filter:blur(.4px);
+  animation:intro-sweep 3.6s ease-in-out .9s infinite}
+.intro-welcome{margin-top:18px;font-size:clamp(1.02rem,3.6vw,1.28rem);font-weight:600;color:#eef2ff;letter-spacing:.01em;
+  animation:intro-rise .6s ease .42s both;transition:opacity .22s ease}
+.intro-choose{margin-top:7px;font-size:.92rem;color:#a9b6d8;letter-spacing:.04em;
+  animation:intro-rise .6s ease .54s both;transition:opacity .22s ease}
+.intro-flags{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(9px,2.4vw,16px);
+  margin-top:clamp(18px,3.4vh,28px)}
+.intro-flag{position:relative;padding:14px 8px 13px;border-radius:20px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.16);color:#f4f7ff;font:inherit;
+  background:linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);
-  display:flex;flex-direction:column;align-items:center;gap:12px;
-  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
-  animation:intro-rise .55s ease both}
-.intro-flag:nth-child(1){animation-delay:.6s}
-.intro-flag:nth-child(2){animation-delay:.72s}
-.intro-flag:nth-child(3){animation-delay:.84s}
-.intro-flag:hover,.intro-flag:focus-visible{transform:translateY(-5px);border-color:rgba(246,217,138,.75);
-  box-shadow:0 20px 42px rgba(0,0,0,.45),0 0 0 1px rgba(246,217,138,.35),0 0 26px rgba(212,175,55,.28)}
-.intro-flag.is-chosen{transform:translateY(-8px) scale(1.04);border-color:#f6d98a;
-  box-shadow:0 24px 48px rgba(0,0,0,.5),0 0 34px rgba(212,175,55,.5)}
-.intro-flag svg{width:84px;height:56px;border-radius:8px;overflow:hidden;
-  box-shadow:0 6px 16px rgba(0,0,0,.4);animation:intro-wave 2.6s ease-in-out infinite;transform-origin:50% 50%}
-.intro-flag span{font-size:1.05rem;font-weight:700;letter-spacing:.02em}
-.intro-greet{min-height:1.6em;margin-top:20px;font-size:1.15rem;font-weight:700;color:#f6d98a;
+  box-shadow:0 14px 32px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.22);
+  display:flex;flex-direction:column;align-items:center;gap:11px;
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,background .28s ease;
+  animation:intro-rise .55s cubic-bezier(.22,.8,.3,1) both;-webkit-tap-highlight-color:transparent}
+.intro-flag:nth-child(1){animation-delay:.62s}
+.intro-flag:nth-child(2){animation-delay:.74s}
+.intro-flag:nth-child(3){animation-delay:.86s}
+.intro-flag:hover,.intro-flag:focus-visible{transform:translateY(-4px);border-color:rgba(246,217,138,.6);outline:none;
+  box-shadow:0 20px 42px rgba(0,0,0,.45),0 0 22px rgba(212,175,55,.22)}
+.intro-flag.is-selected{transform:translateY(-5px);border-color:#f6d98a;
+  background:linear-gradient(165deg,rgba(246,217,138,.17),rgba(255,255,255,.05));
+  box-shadow:0 22px 46px rgba(0,0,0,.5),0 0 0 1px rgba(246,217,138,.55),0 0 30px rgba(212,175,55,.38)}
+.intro-flag.is-selected::after{content:"";position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;
+  background:#f6d98a;box-shadow:0 0 10px rgba(246,217,138,.95)}
+.intro-flag .flagbox{width:min(100%,104px);aspect-ratio:5/3;border-radius:9px;overflow:hidden;display:block;
+  box-shadow:0 7px 18px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.22);
+  animation:intro-wave 3.2s ease-in-out infinite;transform-origin:50% 50%}
+.intro-flag svg{width:100%;height:100%;display:block}
+.intro-flag span.lbl{font-size:clamp(.86rem,2.9vw,1.05rem);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.intro-greet{min-height:1.5em;margin-top:16px;font-size:1.12rem;font-weight:700;color:#f6d98a;
   opacity:0;transition:opacity .3s ease}
 .intro-greet.show{opacity:1}
-.intro-enter{margin-top:8px;padding:10px 26px;border-radius:999px;border:1px solid rgba(246,217,138,.65);
-  background:rgba(212,175,55,.14);color:#f6d98a;font-weight:700;letter-spacing:.03em;
-  transition:background .2s ease,transform .2s ease;animation:intro-rise .6s ease 1s both}
-.intro-enter:hover,.intro-enter:focus-visible{background:rgba(212,175,55,.28);transform:translateY(-2px)}
+.intro-enter{margin-top:6px;display:inline-flex;align-items:center;gap:10px;
+  padding:13px 38px;border-radius:999px;cursor:pointer;font:inherit;
+  border:1px solid rgba(246,217,138,.75);color:#f9e7b8;
+  font-size:1rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(160deg,rgba(246,217,138,.16),rgba(212,175,55,.06));
+  box-shadow:0 12px 30px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.25),0 0 18px rgba(212,175,55,.18);
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+  animation:intro-rise .6s ease 1s both;-webkit-tap-highlight-color:transparent}
+.intro-enter svg{width:16px;height:16px;flex:none}
+.intro-enter:hover,.intro-enter:focus-visible{transform:translateY(-2px);outline:none;
+  background:linear-gradient(160deg,rgba(246,217,138,.28),rgba(212,175,55,.12));
+  box-shadow:0 16px 36px rgba(0,0,0,.48),0 0 30px rgba(212,175,55,.42)}
+.intro-enter:active{transform:translateY(0) scale(.98)}
 @keyframes intro-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@keyframes intro-wave{0%,100%{transform:perspective(300px) rotateY(-5deg) skewY(-1deg)}
-  50%{transform:perspective(300px) rotateY(5deg) skewY(1deg)}}
+@keyframes intro-panel{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes intro-wave{0%,100%{transform:perspective(320px) rotateY(-4deg) skewY(-.8deg)}
+  50%{transform:perspective(320px) rotateY(4deg) skewY(.8deg)}}
+@keyframes intro-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-46px,-72px,0)}}
+@keyframes intro-bg{from{background-position:0% 0%,100% 100%,50% 0%,0 0}to{background-position:70% 40%,30% 60%,50% 60%,0 0}}
+@keyframes intro-shine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+@keyframes intro-sweep{0%{left:-8%;opacity:0}25%{opacity:1}70%{opacity:1}100%{left:96%;opacity:0}}
+@media(max-height:620px){
+  .intro-mono{width:42px;height:42px;margin-bottom:9px;font-size:.9rem}
+  .intro-name{font-size:clamp(1.25rem,5.4vw,2rem)}
+  .intro-line{margin-top:10px}.intro-welcome{margin-top:11px}
+  .intro-flags{margin-top:14px}.intro-flag{padding:10px 6px 9px;gap:8px}
+  .intro-greet{margin-top:9px;min-height:1.3em}.intro-enter{padding:11px 32px}}
 @media (prefers-reduced-motion:reduce){
-  .intro-lang{transition:opacity .2s ease}
-  .intro-name,.intro-welcome,.intro-choose,.intro-flag,.intro-enter{animation:none}
-  .intro-flag svg{animation:none}
+  .intro-lang{animation:none;transition:opacity .2s ease}
+  .intro-lang::before,.intro-lang::after{display:none}
+  .intro-in,.intro-mono,.intro-name,.intro-line,.intro-welcome,.intro-choose,.intro-flag,.intro-enter{animation:none}
+  .intro-line::after{display:none}
+  .intro-flag .flagbox{animation:none}
 }
 </style>
 <noscript><style>.card-scroll{overflow-y:auto}</style></noscript>
 </head>
 <body>
 
-<div class="intro-lang" id="intro-lang" role="dialog" aria-modal="true" aria-label="Elige tu idioma / Choose your language / Choisissez votre langue" hidden>
+<div class="intro-lang" id="intro-lang" role="dialog" aria-modal="true" aria-label="Selecciona tu idioma" hidden>
   <div class="intro-in">
+    <div class="intro-mono" aria-hidden="true">LC</div>
     <p class="intro-name">Luis Eduardo Chaparro</p>
-    <p class="intro-welcome">Bienvenido a mi perfil profesional · Welcome to my professional profile · Bienvenue sur mon profil professionnel</p>
-    <p class="intro-choose">Elige tu idioma · Choose your language · Choisissez votre langue</p>
-    <div class="intro-flags">
-      <button type="button" class="intro-flag" data-intro-lang="es" aria-label="Español"><svg viewBox="0 0 84 56" aria-hidden="true"><rect width="84" height="56" fill="#f1bf00"/><rect width="84" height="14" fill="#aa151b"/><rect y="42" width="84" height="14" fill="#aa151b"/><rect x="20" y="20" width="12" height="16" rx="2" fill="#aa151b" stroke="#fff" stroke-width="1.4"/><rect x="24" y="24" width="4" height="8" fill="#f1bf00"/></svg><span>Español</span></button>
-      <button type="button" class="intro-flag" data-intro-lang="fr" aria-label="Français"><svg viewBox="0 0 84 56" aria-hidden="true"><rect width="28" height="56" fill="#0055a4"/><rect x="28" width="28" height="56" fill="#ffffff"/><rect x="56" width="28" height="56" fill="#ef4135"/></svg><span>Français</span></button>
-      <button type="button" class="intro-flag" data-intro-lang="en" aria-label="English"><svg viewBox="0 0 84 56" aria-hidden="true"><rect width="84" height="56" fill="#012169"/><path d="M0 0L84 56M84 0L0 56" stroke="#ffffff" stroke-width="11"/><path d="M0 0L84 56M84 0L0 56" stroke="#c8102e" stroke-width="4"/><rect x="34" width="16" height="56" fill="#ffffff"/><rect y="20" width="84" height="16" fill="#ffffff"/><rect x="37" width="10" height="56" fill="#c8102e"/><rect y="23" width="84" height="10" fill="#c8102e"/></svg><span>English</span></button>
+    <div class="intro-line" aria-hidden="true"></div>
+    <p class="intro-welcome" id="intro-welcome">Bienvenido a mi perfil profesional</p>
+    <p class="intro-choose" id="intro-choose">Selecciona tu idioma para continuar</p>
+    <div class="intro-flags" role="group" aria-label="Idioma / Language / Langue">
+      <button type="button" class="intro-flag" data-intro-lang="es" aria-label="Español" aria-pressed="false"><span class="flagbox"><svg viewBox="0 0 90 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="60" fill="#f1bf00"/><rect width="90" height="15" fill="#aa151b"/><rect y="45" width="90" height="15" fill="#aa151b"/><rect x="21" y="21" width="13" height="18" rx="2" fill="#aa151b" stroke="#fff" stroke-width="1.5"/><rect x="25.5" y="25" width="4" height="9" fill="#f1bf00"/></svg></span><span class="lbl">Español</span></button>
+      <button type="button" class="intro-flag" data-intro-lang="fr" aria-label="Français" aria-pressed="false"><span class="flagbox"><svg viewBox="0 0 90 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="30" height="60" fill="#0055a4"/><rect x="30" width="30" height="60" fill="#fff"/><rect x="60" width="30" height="60" fill="#ef4135"/></svg></span><span class="lbl">Français</span></button>
+      <button type="button" class="intro-flag" data-intro-lang="en" aria-label="English" aria-pressed="false"><span class="flagbox"><svg viewBox="0 0 190 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect y="0.00" width="190" height="7.69" fill="#b31942"/><rect y="7.69" width="190" height="7.69" fill="#fff"/><rect y="15.38" width="190" height="7.69" fill="#b31942"/><rect y="23.08" width="190" height="7.69" fill="#fff"/><rect y="30.77" width="190" height="7.69" fill="#b31942"/><rect y="38.46" width="190" height="7.69" fill="#fff"/><rect y="46.15" width="190" height="7.69" fill="#b31942"/><rect y="53.85" width="190" height="7.69" fill="#fff"/><rect y="61.54" width="190" height="7.69" fill="#b31942"/><rect y="69.23" width="190" height="7.69" fill="#fff"/><rect y="76.92" width="190" height="7.69" fill="#b31942"/><rect y="84.62" width="190" height="7.69" fill="#fff"/><rect y="92.31" width="190" height="7.69" fill="#b31942"/><rect width="76" height="53.85" fill="#0a3161"/><circle cx="8.0" cy="6.0" r="2.1" fill="#fff"/><circle cx="21.0" cy="6.0" r="2.1" fill="#fff"/><circle cx="34.0" cy="6.0" r="2.1" fill="#fff"/><circle cx="47.0" cy="6.0" r="2.1" fill="#fff"/><circle cx="60.0" cy="6.0" r="2.1" fill="#fff"/><circle cx="73.0" cy="6.0" r="2.1" fill="#fff"/><circle cx="14.5" cy="11.6" r="2.1" fill="#fff"/><circle cx="27.5" cy="11.6" r="2.1" fill="#fff"/><circle cx="40.5" cy="11.6" r="2.1" fill="#fff"/><circle cx="53.5" cy="11.6" r="2.1" fill="#fff"/><circle cx="66.5" cy="11.6" r="2.1" fill="#fff"/><circle cx="8.0" cy="17.2" r="2.1" fill="#fff"/><circle cx="21.0" cy="17.2" r="2.1" fill="#fff"/><circle cx="34.0" cy="17.2" r="2.1" fill="#fff"/><circle cx="47.0" cy="17.2" r="2.1" fill="#fff"/><circle cx="60.0" cy="17.2" r="2.1" fill="#fff"/><circle cx="73.0" cy="17.2" r="2.1" fill="#fff"/><circle cx="14.5" cy="22.8" r="2.1" fill="#fff"/><circle cx="27.5" cy="22.8" r="2.1" fill="#fff"/><circle cx="40.5" cy="22.8" r="2.1" fill="#fff"/><circle cx="53.5" cy="22.8" r="2.1" fill="#fff"/><circle cx="66.5" cy="22.8" r="2.1" fill="#fff"/><circle cx="8.0" cy="28.4" r="2.1" fill="#fff"/><circle cx="21.0" cy="28.4" r="2.1" fill="#fff"/><circle cx="34.0" cy="28.4" r="2.1" fill="#fff"/><circle cx="47.0" cy="28.4" r="2.1" fill="#fff"/><circle cx="60.0" cy="28.4" r="2.1" fill="#fff"/><circle cx="73.0" cy="28.4" r="2.1" fill="#fff"/><circle cx="14.5" cy="34.0" r="2.1" fill="#fff"/><circle cx="27.5" cy="34.0" r="2.1" fill="#fff"/><circle cx="40.5" cy="34.0" r="2.1" fill="#fff"/><circle cx="53.5" cy="34.0" r="2.1" fill="#fff"/><circle cx="66.5" cy="34.0" r="2.1" fill="#fff"/><circle cx="8.0" cy="39.6" r="2.1" fill="#fff"/><circle cx="21.0" cy="39.6" r="2.1" fill="#fff"/><circle cx="34.0" cy="39.6" r="2.1" fill="#fff"/><circle cx="47.0" cy="39.6" r="2.1" fill="#fff"/><circle cx="60.0" cy="39.6" r="2.1" fill="#fff"/><circle cx="73.0" cy="39.6" r="2.1" fill="#fff"/><circle cx="14.5" cy="45.2" r="2.1" fill="#fff"/><circle cx="27.5" cy="45.2" r="2.1" fill="#fff"/><circle cx="40.5" cy="45.2" r="2.1" fill="#fff"/><circle cx="53.5" cy="45.2" r="2.1" fill="#fff"/><circle cx="66.5" cy="45.2" r="2.1" fill="#fff"/><circle cx="8.0" cy="50.8" r="2.1" fill="#fff"/><circle cx="21.0" cy="50.8" r="2.1" fill="#fff"/><circle cx="34.0" cy="50.8" r="2.1" fill="#fff"/><circle cx="47.0" cy="50.8" r="2.1" fill="#fff"/><circle cx="60.0" cy="50.8" r="2.1" fill="#fff"/><circle cx="73.0" cy="50.8" r="2.1" fill="#fff"/></svg></span><span class="lbl">English</span></button>
     </div>
     <p class="intro-greet" id="intro-greet" aria-live="polite"></p>
-    <button type="button" class="intro-enter" id="intro-enter">Entrar · Enter · Entrer</button>
+    <button type="button" class="intro-enter" id="intro-enter"><span id="intro-enter-lbl">Entrar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
   </div>
 </div>
 <script>
-/* Intro de idioma: solo en la primera visita sin idioma guardado;
-   con ?lang= o idioma ya elegido se entra directo al perfil.
-   Excepción de prueba: ?intro=1 fuerza la intro con banderas aunque
-   ya haya idioma guardado, para poder verla y revisarla. */
+/* Intro PREMIUM DIGITAL EXPERIENCE: solo primera visita sin idioma guardado;
+   ?lang= o idioma elegido entra directo; ?intro=1 fuerza verla (prueba).
+   Tocar una tarjeta selecciona idioma y actualiza textos/botón en ese solo
+   idioma; el botón de entrada lleva al perfil en el idioma seleccionado. */
 (function(){
   var intro=document.getElementById("intro-lang");
   if(!intro)return;
@@ -766,35 +835,56 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
   var valid=function(v){return v==="fr"||v==="en"||v==="es";};
   if(!force&&(valid(q)||valid(saved)))return;
   var nav=(navigator.language||"es").slice(0,2).toLowerCase();
-  var detected=valid(nav)?nav:"es";
-  var greet={es:"¡Bienvenido!",en:"Welcome!",fr:"Bienvenue !"};
+  var selected=valid(saved)?saved:(valid(nav)?nav:"es");
+  var T={
+    es:{welcome:"Bienvenido a mi perfil profesional",choose:"Selecciona tu idioma para continuar",enter:"Entrar",greet:"¡Bienvenido!",aria:"Selecciona tu idioma"},
+    en:{welcome:"Welcome to my professional profile",choose:"Select your language to continue",enter:"Enter",greet:"Welcome!",aria:"Select your language"},
+    fr:{welcome:"Bienvenue sur mon profil professionnel",choose:"Sélectionnez votre langue pour continuer",enter:"Entrer",greet:"Bienvenue !",aria:"Sélectionnez votre langue"}
+  };
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   intro.hidden=false;
   document.documentElement.style.overflow="hidden";
   var done=false;
-  function pick(lang,btn){
+  function apply(lang){
+    selected=lang;
+    intro.querySelectorAll("[data-intro-lang]").forEach(function(b){
+      var on=b.getAttribute("data-intro-lang")===lang;
+      b.classList.toggle("is-selected",on);
+      b.setAttribute("aria-pressed",on?"true":"false");
+    });
+    var w=document.getElementById("intro-welcome"),c=document.getElementById("intro-choose"),
+        e=document.getElementById("intro-enter-lbl");
+    if(w)w.textContent=T[lang].welcome;
+    if(c)c.textContent=T[lang].choose;
+    if(e)e.textContent=T[lang].enter;
+    intro.setAttribute("aria-label",T[lang].aria);
+    intro.setAttribute("lang",lang);
+  }
+  apply(selected);
+  function pick(lang){
     if(done)return;done=true;
+    apply(lang);
     var sw=document.querySelector('.lang-switch button[data-lang="'+lang+'"]');
     if(sw)sw.click();
-    if(btn)btn.classList.add("is-chosen");
     var g=document.getElementById("intro-greet");
-    if(g){g.textContent=greet[lang];g.classList.add("show");}
+    if(g){g.textContent=T[lang].greet;g.classList.add("show");}
     setTimeout(function(){
       intro.classList.add("is-leaving");
       document.documentElement.style.overflow="";
-      setTimeout(function(){intro.hidden=true;},reduce?60:520);
+      setTimeout(function(){intro.hidden=true;},reduce?60:560);
     },reduce?180:680);
   }
   intro.querySelectorAll("[data-intro-lang]").forEach(function(b){
-    b.addEventListener("click",function(){pick(b.getAttribute("data-intro-lang"),b);});
+    b.addEventListener("click",function(){apply(b.getAttribute("data-intro-lang"));});
+    b.addEventListener("dblclick",function(){pick(b.getAttribute("data-intro-lang"));});
   });
-  document.getElementById("intro-enter").addEventListener("click",function(){pick(detected,null);});
-  intro.addEventListener("click",function(e){if(e.target===intro)pick(detected,null);});
+  document.getElementById("intro-enter").addEventListener("click",function(){pick(selected);});
+  intro.addEventListener("click",function(e){if(e.target===intro)pick(selected);});
   document.addEventListener("keydown",function(e){
-    if(e.key==="Escape"&&!intro.hidden&&!done)pick(detected,null);
+    if(e.key==="Escape"&&!intro.hidden&&!done)pick(selected);
   });
-  var first=intro.querySelector("[data-intro-lang]");
-  if(first)setTimeout(function(){try{first.focus({preventScroll:true});}catch(e){}},reduce?50:900);
+  var sel=intro.querySelector('[data-intro-lang="'+selected+'"]');
+  if(sel)setTimeout(function(){try{sel.focus({preventScroll:true});}catch(e){}},reduce?50:950);
 })();
 </script>
 
