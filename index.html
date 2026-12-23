@@ -794,6 +794,23 @@ html[data-theme="zafiro"] .facts-banner{border-color:#93b8f5;background:linear-g
   .intro-mono .mono-lc,.intro-mono .mono-photo{animation:none}
   .intro-mono .mono-photo{opacity:0}
 }
+
+/* Ajuste espaciados hero inicial: banner, foto y renglones compactos sin perder legibilidad */
+header#inicio.box{margin-top:8px;padding-top:10px;padding-bottom:22px}
+#inicio .facts-banner{margin:0 0 8px;padding:4px 0}
+#inicio .hero-grid{gap:26px}
+#inicio .portrait-caption{margin-top:6px;line-height:1.25}
+#inicio .identity h1{margin-top:0}
+#inicio .frase-fija{margin-top:4px;line-height:1.35}
+#inicio .sobre-scroll{margin-top:10px}
+#inicio .ruta{margin-top:16px}
+@media(max-width:900px){
+ header#inicio.box{margin-top:6px;padding-top:8px;padding-bottom:18px}
+ #inicio .facts-banner{margin-bottom:7px;padding:3px 0}
+ #inicio .hero-grid{gap:14px}
+ #inicio .portrait-caption{margin-top:5px}
+ #inicio .ruta{margin-top:14px}
+}
 </style>
 <noscript><style>.card-scroll{overflow-y:auto}</style></noscript>
 </head>
