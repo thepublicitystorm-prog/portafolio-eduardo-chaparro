@@ -813,7 +813,7 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
 </head>
 <body>
 
-<div class="intro-lang" id="intro-lang" role="dialog" aria-modal="true" aria-label="Selecciona tu idioma" hidden>
+<div class="intro-lang" id="intro-lang" role="dialog" aria-modal="true" aria-label="Selecciona tu idioma">
   <div class="intro-in">
     <div class="intro-mono" aria-hidden="true"><span class="mono-lc">LC</span><img class="mono-photo" decoding="async" src="assets/asset-01.b64" alt=""></div>
     <p class="intro-name">Luis Eduardo Chaparro</p>
@@ -842,7 +842,7 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
   try{var params=new URLSearchParams(location.search);q=params.get("lang");force=params.get("intro")==="1";}catch(e){}
   try{saved=localStorage.getItem("perfil-lang");}catch(e){}
   var valid=function(v){return v==="fr"||v==="en"||v==="es";};
-  if(!force&&valid(q))return;
+  if(!force&&valid(q)){intro.hidden=true;return;}
   var nav=(navigator.language||"es").slice(0,2).toLowerCase();
   var selected=valid(q)?q:(valid(saved)?saved:(valid(nav)?nav:"es"));
   var T={
