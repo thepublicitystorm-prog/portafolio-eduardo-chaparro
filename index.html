@@ -715,12 +715,18 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
   backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);
   box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16),0 0 60px rgba(23,58,140,.25);
   animation:intro-panel .7s cubic-bezier(.22,.8,.3,1) both}
-.intro-mono{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-size:1.05rem;font-weight:800;letter-spacing:.14em;color:#f6d98a;
-  border:1px solid rgba(246,217,138,.55);
-  background:radial-gradient(circle at 32% 28%,rgba(246,217,138,.22),rgba(255,255,255,.04) 60%);
-  box-shadow:0 0 0 5px rgba(246,217,138,.06),0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3);
+.intro-mono{position:relative;width:88px;height:88px;margin:0 auto 16px;border-radius:50%;overflow:hidden;
+  font-size:1.55rem;font-weight:800;letter-spacing:.12em;color:#f6d98a;
+  border:1px solid rgba(246,217,138,.65);
+  background:radial-gradient(circle at 32% 28%,rgba(246,217,138,.22),rgba(10,22,56,.9) 62%);
+  box-shadow:0 0 0 6px rgba(246,217,138,.06),0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3),0 0 28px rgba(212,175,55,.18);
   animation:intro-rise .6s ease both}
+.intro-mono .mono-lc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding-left:.12em;animation:intro-mono-lc 7s ease-in-out infinite}
+.intro-mono .mono-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;
+  border-radius:50%;opacity:0;animation:intro-mono-photo 7s ease-in-out infinite}
+@keyframes intro-mono-lc{0%,38%{opacity:1;transform:scale(1)}48%,88%{opacity:0;transform:scale(.92)}98%,100%{opacity:1;transform:scale(1)}}
+@keyframes intro-mono-photo{0%,38%{opacity:0;transform:scale(1.08)}48%,88%{opacity:1;transform:scale(1)}98%,100%{opacity:0;transform:scale(1.08)}}
 .intro-name{font-size:clamp(1.45rem,6.2vw,2.55rem);font-weight:800;letter-spacing:.045em;line-height:1.18;
   text-transform:uppercase;
   background:linear-gradient(100deg,#c9a24b,#f6d98a 32%,#fff3cf 50%,#e8c877 68%,#c9a24b);
@@ -788,7 +794,7 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
 @keyframes intro-shine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
 @keyframes intro-sweep{0%{left:-8%;opacity:0}25%{opacity:1}70%{opacity:1}100%{left:96%;opacity:0}}
 @media(max-height:620px){
-  .intro-mono{width:42px;height:42px;margin-bottom:9px;font-size:.9rem}
+  .intro-mono{width:64px;height:64px;margin-bottom:10px;font-size:1.15rem}
   .intro-name{font-size:clamp(1.25rem,5.4vw,2rem)}
   .intro-line{margin-top:10px}.intro-welcome{margin-top:11px}
   .intro-flags{margin-top:14px}.intro-flag{padding:10px 6px 9px;gap:8px}
@@ -799,6 +805,8 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
   .intro-in,.intro-mono,.intro-name,.intro-line,.intro-welcome,.intro-choose,.intro-flag,.intro-enter{animation:none}
   .intro-line::after{display:none}
   .intro-flag .flagbox{animation:none}
+  .intro-mono .mono-lc,.intro-mono .mono-photo{animation:none}
+  .intro-mono .mono-photo{opacity:0}
 }
 </style>
 <noscript><style>.card-scroll{overflow-y:auto}</style></noscript>
@@ -807,7 +815,7 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
 
 <div class="intro-lang" id="intro-lang" role="dialog" aria-modal="true" aria-label="Selecciona tu idioma" hidden>
   <div class="intro-in">
-    <div class="intro-mono" aria-hidden="true">LC</div>
+    <div class="intro-mono" aria-hidden="true"><span class="mono-lc">LC</span><img class="mono-photo" decoding="async" src="assets/asset-01.b64" alt=""></div>
     <p class="intro-name">Luis Eduardo Chaparro</p>
     <div class="intro-line" aria-hidden="true"></div>
     <p class="intro-welcome" id="intro-welcome">Bienvenido a mi perfil profesional</p>
