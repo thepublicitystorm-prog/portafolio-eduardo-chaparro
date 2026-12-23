@@ -469,9 +469,9 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
 .card-scroll.is-reading{overflow-y:auto;overscroll-behavior:auto;-webkit-overflow-scrolling:touch;box-shadow:inset 0 0 0 2.5px var(--accent)}
 .cs-wrap{position:relative;display:flex;flex-direction:column;min-height:0}
 .svc-card .cs-wrap{flex:1 1 auto}
-.svc-card .cs-wrap .svc-body{flex:1 1 auto;padding-top:56px;padding-bottom:20px}
+.svc-card .cs-wrap .svc-body{flex:1 1 auto;padding-top:64px;padding-bottom:20px}
 /* La pastilla va en la parte de arriba de la casilla de lectura, en todas las tarjetas */
-.cs-pill{position:absolute;right:12px;top:10px;z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:5px;width:144px;white-space:nowrap;border:1px solid var(--line2);background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--accent);font-weight:700;font-size:.72rem;line-height:1.3;letter-spacing:.02em;padding:6px 11px;min-height:30px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.cs-pill{display:none!important;position:absolute;right:12px;top:10px;z-index:3;align-items:center;justify-content:center;gap:5px;width:144px;white-space:nowrap;border:1px solid var(--line2);background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--accent);font-weight:700;font-size:.72rem;line-height:1.3;letter-spacing:.02em;padding:6px 11px;min-height:30px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .cs-pill .cs-arrows{font-size:.82rem;line-height:1}
 /* Al activarse la lectura la pastilla desaparece: no hay boton de cerrar,
    tocar fuera de la tarjeta la desactiva. */
@@ -484,7 +484,7 @@ html[data-theme="blanco"] .theme-switch .swatch-blanco{background:linear-gradien
 @media (prefers-reduced-motion:reduce){.card-scroll{overflow-y:auto!important}}
 /* Sobre Mi: panel de lectura de alto fijo, sin alargar la presentacion */
 .sobre-scroll{height:452px;margin-top:20px;background:var(--surface);border:1px solid var(--line2);border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.05)}
-.sobre-inner{padding:58px 20px 20px}
+.sobre-inner{padding:66px 20px 20px}
 .sobre-scroll p{color:var(--grey2);font-size:.99rem;line-height:1.66}
 .sobre-scroll p+p{margin-top:12px}
 /* Frase fija bajo Estratega Digital, sin movimiento, en 3 pt */
@@ -543,10 +543,10 @@ html[data-theme="zafiro"] .facts div span{color:#3d5280}
 .svc-body .svc-fill p{margin:0 0 12px}
 @media(max-width:660px){
   .sobre-scroll{height:484px}
-  .sobre-inner{padding:56px 17px 18px}
+  .sobre-inner{padding:64px 17px 18px}
   .svc-card{height:718px}
   .svc-card h3{height:122px;padding:12px 20px}
-  .svc-body{padding:56px 20px 18px}
+  .svc-body{padding:64px 20px 18px}
   .svc-example{margin:12px 20px 0}
   .svc-cta{margin:16px 20px 20px}
 }
@@ -554,17 +554,20 @@ html[data-theme="zafiro"] .facts div span{color:#3d5280}
 /* Escuchar por voz: pastilla de cristal arriba a la izquierda de la casilla
    de lectura, en espejo con "Toca Para Leer". Al sonar, el icono pasa a
    pausa, el ecualizador se mueve y una linea fina marca el progreso. */
-.cs-listen{position:absolute;left:12px;top:10px;z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:7px;width:132px;white-space:nowrap;overflow:hidden;border:1px solid var(--line2);background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--accent);font-weight:700;font-size:.72rem;line-height:1.3;letter-spacing:.02em;padding:6px 11px 8px;min-height:30px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.08);transition:border-color .2s ease,box-shadow .2s ease}
+.cs-listen{position:absolute;left:12px;top:10px;z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:158px;white-space:nowrap;overflow:hidden;border:2px solid var(--accent);background:var(--accent);color:var(--on-accent);font-weight:800;font-size:.86rem;line-height:1.3;letter-spacing:.02em;padding:8px 14px 10px;min-height:40px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.18);transition:border-color .2s ease,box-shadow .2s ease;animation:cs-listen-pulse 2.2s ease-in-out infinite}
+@keyframes cs-listen-pulse{0%,100%{transform:scale(1);box-shadow:0 8px 22px rgba(0,0,0,.18),0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}50%{transform:scale(1.045);box-shadow:0 10px 26px rgba(0,0,0,.2),0 0 0 7px color-mix(in srgb,var(--accent) 0%,transparent)}}
+.cs-listen.is-playing{animation:none}
+@media (prefers-reduced-motion:reduce){.cs-listen{animation:none}}
 .cs-listen:hover{border-color:var(--accent)}
-.cs-listen svg{width:11px;height:11px;flex:none;fill:currentColor}
-.cs-listen::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent) var(--p,0%),transparent 0)}
+.cs-listen svg{width:14px;height:14px;flex:none;fill:currentColor}
+.cs-listen::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2.5px;border-radius:2px;background:linear-gradient(90deg,var(--on-accent) var(--p,0%),transparent 0)}
 .cs-listen.is-playing{border-color:var(--accent);box-shadow:0 6px 18px rgba(0,0,0,.14),inset 0 0 0 1px var(--accent)}
 /* Mientras la voz lee, la casilla lleva el anillo de color y su texto
    avanza solo al ritmo del audio, como si lo estuviera leyendo. */
 .cs-wrap.is-listening .card-scroll{box-shadow:inset 0 0 0 2.5px var(--accent)}
 .cs-listen .eq{display:none;align-items:flex-end;gap:2px;height:11px;flex:none}
 .cs-listen.is-playing .eq{display:inline-flex}
-.cs-listen .eq i{width:2.5px;border-radius:2px;background:var(--accent);height:4px;animation:eq-bounce .9s ease-in-out infinite}
+.cs-listen .eq i{width:2.5px;border-radius:2px;background:var(--on-accent);height:4px;animation:eq-bounce .9s ease-in-out infinite}
 .cs-listen .eq i:nth-child(2){animation-delay:.18s}
 .cs-listen .eq i:nth-child(3){animation-delay:.36s}
 @keyframes eq-bounce{0%,100%{height:4px}50%{height:11px}}
@@ -1550,7 +1553,7 @@ cardScrollers.forEach(function(el){
   el.addEventListener("scroll",function(){updateScrollFade(el);},{passive:true});
 });
 if(cardScrollers.length&&!reduceMotion&&"IntersectionObserver" in window){
-  var SCROLL_SPEED=15;      /* px por segundo: avance lento de lectura */
+  var SCROLL_SPEED=4;       /* px por segundo: avance lo mas lento posible hasta el toque */
   var states=cardScrollers.map(function(el){
     return {el:el,visible:false,manual:false,phase:"wait",until:0,pos:0,returnFrom:0,returnStart:0,returnMs:1000};
   });
@@ -1664,7 +1667,7 @@ if(cardScrollers.length&&!reduceMotion&&"IntersectionObserver" in window){
     active=item;
     item.el.classList.add("is-reading");
     item.wrap.classList.add("is-reading");
-    item.pill.setAttribute("aria-pressed","true");
+    
     pauseAuto(item.el);
     updateScrollFade(item.el);
     if(navigator.vibrate)navigator.vibrate(10);
@@ -1673,7 +1676,7 @@ if(cardScrollers.length&&!reduceMotion&&"IntersectionObserver" in window){
     if(active===item)active=null;
     item.el.classList.remove("is-reading");
     item.wrap.classList.remove("is-reading");
-    item.pill.setAttribute("aria-pressed","false");
+    
     resumeAuto(item.el);
     updateScrollFade(item.el);
   }
@@ -1686,21 +1689,8 @@ if(cardScrollers.length&&!reduceMotion&&"IntersectionObserver" in window){
     wrap.className="cs-wrap";
     el.parentNode.insertBefore(wrap,el);
     wrap.appendChild(el);
-    var pill=document.createElement("button");
-    pill.type="button";
-    pill.className="cs-pill";
-    pill.setAttribute("aria-pressed","false");
-    pill.setAttribute("aria-label","Activar La Lectura De Esta Tarjeta");
-    pill.innerHTML='<span class="cs-arrows" aria-hidden="true">\u2195</span><span class="cs-label">Toca Para Leer</span>';
-    wrap.appendChild(pill);
-    var item={el:el,wrap:wrap,pill:pill};
-    pill.addEventListener("click",function(){
-      var hadFocus=document.activeElement===pill;
-      toggle(item);
-      /* La pastilla desaparece al activarse: el foco pasa al texto para
-         poder seguir leyendo con el teclado y salir con Escape. */
-      if(hadFocus&&active===item)el.focus({preventScroll:true});
-    });
+    /* Sin boton Leer: la lectura manual se activa solo tocando la tarjeta. */
+    var item={el:el,wrap:wrap,pill:null};
 
     el.tabIndex=0;
     el.setAttribute("aria-label","Texto De La Tarjeta. Toca La Tarjeta Para Leerlo Deslizando; Toca Fuera Para Seguir Navegando Por El Perfil.");
@@ -1751,9 +1741,7 @@ if(cardScrollers.length&&!reduceMotion&&"IntersectionObserver" in window){
   /* La pastilla solo aparece si el texto no cabe entero en la tarjeta */
   function refreshPills(){
     items.forEach(function(item){
-      var can=scrollable(item.el);
-      item.pill.style.display=can?"":"none";
-      if(!can&&active===item)deactivate(item);
+      if(!scrollable(item.el)&&active===item)deactivate(item);
     });
   }
   refreshPills();
@@ -1844,8 +1832,8 @@ function syncVideoSoundButton(video){
       /* La voz manda: si la tarjeta estaba en lectura manual se desactiva
          (con su mismo toque) para que el texto se mueva solo con la voz. */
       if(playing&&wrap.classList.contains("is-reading")){
-        var pill=wrap.querySelector(".cs-pill");
-        if(pill)pill.click();
+        el.classList.remove("is-reading");
+        wrap.classList.remove("is-reading");
       }
       var st=stateOf(el);
       if(st){
