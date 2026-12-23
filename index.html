@@ -675,10 +675,126 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
 .lang-switch button.is-on{background:var(--royal,#0a2472);color:#fff}
 .navlinks{margin-left:0}
 @media(max-width:760px){.lang-switch button{padding:6px 8px;font-size:.74rem}}
+
+/* Intro de idioma «Tres banderas, una puerta»: pre-presentación breve en la
+   identidad Premium Dark Corporate; solo primera visita sin idioma guardado. */
+.intro-lang{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  padding:24px 18px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;
+  background:radial-gradient(ellipse at 82% 4%,rgba(119,87,220,.28),transparent 42%),
+    radial-gradient(ellipse at 8% 30%,rgba(40,181,212,.16),transparent 38%),
+    linear-gradient(160deg,#0a1128 0%,#030712 58%,#06164d 130%);
+  color:#f4f7ff;text-align:center;transition:opacity .5s ease,transform .5s ease}
+.intro-lang[hidden]{display:none}
+.intro-lang.is-leaving{opacity:0;transform:translateY(-26px);pointer-events:none}
+.intro-lang::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(118,228,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(118,228,255,.045) 1px,transparent 1px);
+  background-size:42px 42px;mask-image:radial-gradient(ellipse at 50% 42%,#000 30%,transparent 78%)}
+.intro-in{position:relative;width:min(680px,100%);margin:auto}
+.intro-name{font-size:clamp(1.7rem,6vw,2.9rem);font-weight:800;letter-spacing:.01em;line-height:1.15;
+  background:linear-gradient(100deg,#f6d98a,#d4af37 45%,#fff3cf 70%,#d4af37);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 14px rgba(212,175,55,.35));
+  animation:intro-rise .6s ease both}
+.intro-welcome{margin-top:12px;font-size:clamp(1rem,3.4vw,1.2rem);font-weight:600;color:#e8eefc;
+  animation:intro-rise .6s ease .35s both}
+.intro-choose{margin-top:6px;font-size:.95rem;color:#aebadd;animation:intro-rise .6s ease .5s both}
+.intro-flags{display:flex;gap:14px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.intro-flag{flex:1 1 150px;max-width:200px;min-height:132px;padding:18px 12px 14px;border-radius:20px;
+  border:1px solid rgba(255,255,255,.22);color:#f4f7ff;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  animation:intro-rise .55s ease both}
+.intro-flag:nth-child(1){animation-delay:.6s}
+.intro-flag:nth-child(2){animation-delay:.72s}
+.intro-flag:nth-child(3){animation-delay:.84s}
+.intro-flag:hover,.intro-flag:focus-visible{transform:translateY(-5px);border-color:rgba(246,217,138,.75);
+  box-shadow:0 20px 42px rgba(0,0,0,.45),0 0 0 1px rgba(246,217,138,.35),0 0 26px rgba(212,175,55,.28)}
+.intro-flag.is-chosen{transform:translateY(-8px) scale(1.04);border-color:#f6d98a;
+  box-shadow:0 24px 48px rgba(0,0,0,.5),0 0 34px rgba(212,175,55,.5)}
+.intro-flag svg{width:84px;height:56px;border-radius:8px;overflow:hidden;
+  box-shadow:0 6px 16px rgba(0,0,0,.4);animation:intro-wave 2.6s ease-in-out infinite;transform-origin:50% 50%}
+.intro-flag span{font-size:1.05rem;font-weight:700;letter-spacing:.02em}
+.intro-greet{min-height:1.6em;margin-top:20px;font-size:1.15rem;font-weight:700;color:#f6d98a;
+  opacity:0;transition:opacity .3s ease}
+.intro-greet.show{opacity:1}
+.intro-enter{margin-top:8px;padding:10px 26px;border-radius:999px;border:1px solid rgba(246,217,138,.65);
+  background:rgba(212,175,55,.14);color:#f6d98a;font-weight:700;letter-spacing:.03em;
+  transition:background .2s ease,transform .2s ease;animation:intro-rise .6s ease 1s both}
+.intro-enter:hover,.intro-enter:focus-visible{background:rgba(212,175,55,.28);transform:translateY(-2px)}
+@keyframes intro-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes intro-wave{0%,100%{transform:perspective(300px) rotateY(-5deg) skewY(-1deg)}
+  50%{transform:perspective(300px) rotateY(5deg) skewY(1deg)}}
+@media (prefers-reduced-motion:reduce){
+  .intro-lang{transition:opacity .2s ease}
+  .intro-name,.intro-welcome,.intro-choose,.intro-flag,.intro-enter{animation:none}
+  .intro-flag svg{animation:none}
+}
 </style>
 <noscript><style>.card-scroll{overflow-y:auto}</style></noscript>
 </head>
 <body>
+
+<div class="intro-lang" id="intro-lang" role="dialog" aria-modal="true" aria-label="Elige tu idioma / Choose your language / Choisissez votre langue" hidden>
+  <div class="intro-in">
+    <p class="intro-name">Luis Eduardo Chaparro</p>
+    <p class="intro-welcome">Bienvenido a mi perfil profesional · Welcome to my professional profile · Bienvenue sur mon profil professionnel</p>
+    <p class="intro-choose">Elige tu idioma · Choose your language · Choisissez votre langue</p>
+    <div class="intro-flags">
+      <button type="button" class="intro-flag" data-intro-lang="es" aria-label="Español"><svg viewBox="0 0 84 56" aria-hidden="true"><rect width="84" height="56" fill="#f1bf00"/><rect width="84" height="14" fill="#aa151b"/><rect y="42" width="84" height="14" fill="#aa151b"/><rect x="20" y="20" width="12" height="16" rx="2" fill="#aa151b" stroke="#fff" stroke-width="1.4"/><rect x="24" y="24" width="4" height="8" fill="#f1bf00"/></svg><span>Español</span></button>
+      <button type="button" class="intro-flag" data-intro-lang="fr" aria-label="Français"><svg viewBox="0 0 84 56" aria-hidden="true"><rect width="28" height="56" fill="#0055a4"/><rect x="28" width="28" height="56" fill="#ffffff"/><rect x="56" width="28" height="56" fill="#ef4135"/></svg><span>Français</span></button>
+      <button type="button" class="intro-flag" data-intro-lang="en" aria-label="English"><svg viewBox="0 0 84 56" aria-hidden="true"><rect width="84" height="56" fill="#012169"/><path d="M0 0L84 56M84 0L0 56" stroke="#ffffff" stroke-width="11"/><path d="M0 0L84 56M84 0L0 56" stroke="#c8102e" stroke-width="4"/><rect x="34" width="16" height="56" fill="#ffffff"/><rect y="20" width="84" height="16" fill="#ffffff"/><rect x="37" width="10" height="56" fill="#c8102e"/><rect y="23" width="84" height="10" fill="#c8102e"/></svg><span>English</span></button>
+    </div>
+    <p class="intro-greet" id="intro-greet" aria-live="polite"></p>
+    <button type="button" class="intro-enter" id="intro-enter">Entrar · Enter · Entrer</button>
+  </div>
+</div>
+<script>
+/* Intro de idioma: solo en la primera visita sin idioma guardado;
+   con ?lang= o idioma ya elegido se entra directo al perfil. */
+(function(){
+  var intro=document.getElementById("intro-lang");
+  if(!intro)return;
+  var q=null,saved=null;
+  try{q=new URLSearchParams(location.search).get("lang");}catch(e){}
+  try{saved=localStorage.getItem("perfil-lang");}catch(e){}
+  var valid=function(v){return v==="fr"||v==="en"||v==="es";};
+  if(valid(q)||valid(saved))return;
+  var nav=(navigator.language||"es").slice(0,2).toLowerCase();
+  var detected=valid(nav)?nav:"es";
+  var greet={es:"¡Bienvenido!",en:"Welcome!",fr:"Bienvenue !"};
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  intro.hidden=false;
+  document.documentElement.style.overflow="hidden";
+  var done=false;
+  function pick(lang,btn){
+    if(done)return;done=true;
+    var sw=document.querySelector('.lang-switch button[data-lang="'+lang+'"]');
+    if(sw)sw.click();
+    if(btn)btn.classList.add("is-chosen");
+    var g=document.getElementById("intro-greet");
+    if(g){g.textContent=greet[lang];g.classList.add("show");}
+    setTimeout(function(){
+      intro.classList.add("is-leaving");
+      document.documentElement.style.overflow="";
+      setTimeout(function(){intro.hidden=true;},reduce?60:520);
+    },reduce?180:680);
+  }
+  intro.querySelectorAll("[data-intro-lang]").forEach(function(b){
+    b.addEventListener("click",function(){pick(b.getAttribute("data-intro-lang"),b);});
+  });
+  document.getElementById("intro-enter").addEventListener("click",function(){pick(detected,null);});
+  intro.addEventListener("click",function(e){if(e.target===intro)pick(detected,null);});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!intro.hidden&&!done)pick(detected,null);
+  });
+  var first=intro.querySelector("[data-intro-lang]");
+  if(first)setTimeout(function(){try{first.focus({preventScroll:true});}catch(e){}},reduce?50:900);
+})();
+</script>
 
 <nav aria-label="Navegación Principal">
   <div class="wrap">
@@ -1161,7 +1277,7 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
   <div class="theme-progress" aria-hidden="true"><span id="theme-progress-bar"></span></div>
 </div>
 
-<audio id="audio-proverbio" src="assets/asset-37.b64" preload="auto"></audio>
+<audio id="audio-proverbio" src="assets/asset-37.b64" preload="none"></audio>
 <div class="final-banner" id="final-banner" role="button" tabindex="0" aria-pressed="false" aria-label="Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25. Toca para Escuchar el Proverbio.">
   <div class="final-banner-track" aria-hidden="true">
     <div class="final-banner-group"><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span><span>Quien Ayuda y Sacia a Otros Será Bendecido con Prosperidad, y Encontrará Satisfacción, Alegría y Abundancia. — Proverbios 11:25</span></div>
@@ -1181,22 +1297,35 @@ document.querySelectorAll('[src$=".b64"],[href$=".b64"],[poster$=".b64"],meta[co
   });
 });
 window.__assetReady=window.__assetReady||{};
-window.__loadAsset=function(name){return groups[name]?load(name):null;};
+window.__loadAsset=function(name){if(!groups[name])groups[name]=[];return load(name);};
+function applyAsset(name,url){
+  groups[name].forEach(function(pair){pair[0].setAttribute(pair[1],url);
+    if(pair[1]==='src'&&(pair[0].tagName==='VIDEO'||pair[0].tagName==='AUDIO'))pair[0].load();});
+  document.querySelectorAll('audio').forEach(function(a){
+    var s=a.getAttribute('src')||'';
+    if((a.dataset.langAsset===name||s.split('/').pop()===name)&&s!==url){
+      a.setAttribute('src',url);a.load();}
+  });
+}
 function load(name){
-  if(groups[name].done)return groups[name].promise;groups[name].done=true;
+  if(groups[name].done){
+    if(groups[name].url)applyAsset(name,groups[name].url);
+    return groups[name].promise;}
+  groups[name].done=true;
   groups[name].promise=fetch('assets/'+name).then(function(r){return r.text();}).then(function(t){
     var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-    var url=URL.createObjectURL(new Blob([bytes],{type:MIMES[name]||'application/octet-stream'}));
-    groups[name].forEach(function(pair){pair[0].setAttribute(pair[1],url);
-      if(pair[1]==='src'&&(pair[0].tagName==='VIDEO'||pair[0].tagName==='AUDIO'))pair[0].load();});
+    var url=URL.createObjectURL(new Blob([bytes],{type:MIMES[name]||'audio/mpeg'}));
+    groups[name].url=url;applyAsset(name,url);
   }).catch(function(){groups[name].done=false;delete window.__assetReady[name];});
   window.__assetReady[name]=groups[name].promise;
   return groups[name].promise;
 }
 Object.keys(groups).forEach(function(name){
   var first=groups[name][0][0];
-  if(name==='asset-37.b64'||name==='asset-02.b64'){load(name);}else if(first.tagName==='VIDEO'||first.tagName==='AUDIO'){
+  /* Carga perezosa: ningún audio se descarga al entrar ni al bajar;
+     cada uno se pide solo cuando la persona pulsa su Escuchar. */
+  if(first.tagName==='AUDIO'){return;}else if(first.tagName==='VIDEO'){
     var target=first.closest('.svc-card')||first.parentElement||first;
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(name);io.disconnect();}});},{rootMargin:'800px 0px'});
@@ -1943,7 +2072,7 @@ if(banner&&proverbio){
   };
   var proverbioToken=0,proverbioPending=false;
   var waitProverbioReady=function(){
-    var ready=(window.__assetReady&&window.__assetReady["asset-37.b64"])||Promise.resolve();
+    var ready=window.__loadAsset?window.__loadAsset(proverbio.dataset.langAsset||"asset-37.b64"):Promise.resolve();
     return ready.then(function(){
       if(proverbio.readyState>=2)return;
       return new Promise(function(resolve){
@@ -2018,7 +2147,7 @@ var AUDIOS={"audio-sobre-mi":["asset-02.b64","asset-fr-01.b64","asset-en-01.b64"
 var nodes=[],attrs=[];
 var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
   var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.tagName))return NodeFilter.FILTER_REJECT;
-  if(p.closest&&p.closest(".lang-switch"))return NodeFilter.FILTER_REJECT;
+  if(p.closest&&p.closest(".lang-switch,.intro-lang"))return NodeFilter.FILTER_REJECT;
   return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
 var n;while(n=walker.nextNode())nodes.push([n,n.nodeValue]);
 document.querySelectorAll("[alt],[title],[placeholder],[aria-label],[data-audio-title]").forEach(function(el){
@@ -2034,20 +2163,15 @@ function tr(dict,text){
   for(var k in dict){if(k.length>12&&key.indexOf(k)===0)return text.replace(k,dict[k]);}
   return text;
 }
-var blobCache={};
 function setAudio(lang){
+  /* Carga perezosa: cambiar de idioma no descarga ningún audio; solo se
+     anota el archivo de cada tarjeta y se descarga al pulsar Escuchar. */
   Object.keys(AUDIOS).forEach(function(id){
     var el=document.getElementById(id);if(!el)return;
     var name=lang==="fr"?AUDIOS[id][1]:(lang==="en"?AUDIOS[id][2]:AUDIOS[id][0]);
     if(el.dataset.langAsset===name)return;
     el.dataset.langAsset=name;el.pause();
-    if(blobCache[name]){el.src=blobCache[name];el.load();return;}
-    fetch("assets/"+name).then(function(r){return r.text();}).then(function(t){
-      var bin=atob(t.trim()),bytes=new Uint8Array(bin.length);
-      for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-      blobCache[name]=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
-      if(el.dataset.langAsset===name){el.src=blobCache[name];el.load();}
-    }).catch(function(){});
+    el.setAttribute("src","assets/"+name);
   });
 }
 function setLang(lang){
