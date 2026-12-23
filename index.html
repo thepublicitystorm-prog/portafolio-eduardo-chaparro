@@ -1342,6 +1342,12 @@ var WA="34610735953";
 function waLink(text){return "https://wa.me/"+WA+"?text="+encodeURIComponent(text);}
 function $(s,c){return (c||document).querySelector(s);}
 function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
+/* Textos dinamicos (etiquetas y avisos creados tras cargar) en el idioma
+   activo: el diccionario FR/EN lo aporta el script de idiomas al final;
+   antes de eso se devuelve el espanol original. Al cambiar de idioma se
+   reaplican con __dynRefreshers para que nada vuelva a espanol. */
+function tDyn(s){return window.__tDyn?window.__tDyn(s):s;}
+window.__dynRefreshers=window.__dynRefreshers||[];
 
 /* Menú hamburguesa en móvil: abre y cierra, se cierra al tocar un enlace,
    al tocar fuera, con Escape o al pasar a pantalla grande. */
@@ -1349,12 +1355,13 @@ var burger=$("#burger"),mobileMenu=$("#mobile-menu");
 if(burger&&mobileMenu){
   var setMenu=function(open){
     burger.setAttribute("aria-expanded",open?"true":"false");
-    burger.setAttribute("aria-label",open?"Cerrar Menú":"Abrir Menú");
+    burger.setAttribute("aria-label",tDyn(open?"Cerrar Menú":"Abrir Menú"));
     mobileMenu.hidden=!open;
   };
   burger.addEventListener("click",function(){
     setMenu(burger.getAttribute("aria-expanded")!=="true");
   });
+  window.__dynRefreshers.push(function(){setMenu(burger.getAttribute("aria-expanded")==="true");});
   $$("a",mobileMenu).forEach(function(a){
     a.addEventListener("click",function(){setMenu(false);});
   });
@@ -1385,8 +1392,12 @@ function quoteText(){
   return lines.join("\n");
 }
 function showOk(text){
-  var ok=$("#form-ok");ok.textContent=text;ok.classList.add("show");
+  var ok=$("#form-ok");ok.dataset.dynText=text;ok.textContent=tDyn(text);ok.classList.add("show");
 }
+window.__dynRefreshers.push(function(){
+  var ok=$("#form-ok");if(ok&&ok.dataset.dynText)ok.textContent=tDyn(ok.dataset.dynText);
+  var cb=$("#copy-email");if(cb&&cb.dataset.dynText)cb.textContent=tDyn(cb.dataset.dynText);
+});
 $("#quote-form").addEventListener("submit",function(e){
   e.preventDefault();
   window.open(waLink(quoteText()),"_blank","noopener");
@@ -1402,8 +1413,8 @@ var copyBtn=$("#copy-email");
 if(copyBtn&&navigator.clipboard&&navigator.clipboard.writeText){
   copyBtn.addEventListener("click",function(){
     navigator.clipboard.writeText("lechpublicidad@gmail.com").then(function(){
-      copyBtn.textContent="¡Correo Copiado!";
-      setTimeout(function(){copyBtn.textContent="Copiar Correo";},2200);
+      copyBtn.dataset.dynText="¡Correo Copiado!";copyBtn.textContent=tDyn("¡Correo Copiado!");
+      setTimeout(function(){copyBtn.dataset.dynText="Copiar Correo";copyBtn.textContent=tDyn("Copiar Correo");},2200);
     });
   });
 }else if(copyBtn){copyBtn.style.display="none";}
@@ -1686,14 +1697,15 @@ if(cardScrollers.length&&!reduceMotion&&"IntersectionObserver" in window){
    (dataset.soundOn), aunque la voz de una tarjeta lo silencie un momento
    o el navegador obligue a reanudarlo silenciado al volver a su tarjeta. */
 var videoSoundButtons=[];
+window.__dynRefreshers.push(function(){videoSoundButtons.forEach(function(e){syncVideoSoundButton(e.video);});});
 function syncVideoSoundButton(video){
   videoSoundButtons.forEach(function(entry){
     if(entry.video!==video)return;
     var on=video.dataset.soundOn==="1";
     entry.btn.classList.toggle("is-on",on);
     entry.btn.setAttribute("aria-pressed",on?"true":"false");
-    entry.btn.setAttribute("aria-label",(on?"Silenciar El Vídeo De ":"Escuchar El Vídeo De ")+entry.title);
-    entry.btn.title=on?"Silenciar":"Escuchar";
+    entry.btn.setAttribute("aria-label",tDyn(on?"Silenciar El Vídeo De ":"Escuchar El Vídeo De ")+tDyn(entry.title));
+    entry.btn.title=tDyn(on?"Silenciar":"Escuchar");
     entry.icon.innerHTML=on?entry.iconOn:entry.iconOff;
   });
 }
@@ -1746,11 +1758,17 @@ function syncVideoSoundButton(video){
     btn.innerHTML=PLAY+'<span class="cs-listen-label">Escuchar</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>';
     wrap.appendChild(btn);
     var label=btn.querySelector(".cs-listen-label");
+    var dynState="Escuchar";
+    window.__dynRefreshers.push(function(){
+      label.textContent=tDyn(dynState);
+      btn.setAttribute("aria-label",tDyn(dynState==="Pausar"?"Pausar La Voz De La Tarjeta ":"Escuchar Por Voz El Texto De La Tarjeta ")+tDyn(title));
+    });
     function setPlaying(playing){
       btn.classList.toggle("is-playing",playing);
       btn.setAttribute("aria-pressed",playing?"true":"false");
-      btn.setAttribute("aria-label",(playing?"Pausar La Voz De La Tarjeta ":"Escuchar Por Voz El Texto De La Tarjeta ")+title);
-      label.textContent=playing?"Pausar":"Escuchar";
+      dynState=playing?"Pausar":"Escuchar";
+      btn.setAttribute("aria-label",tDyn(playing?"Pausar La Voz De La Tarjeta ":"Escuchar Por Voz El Texto De La Tarjeta ")+tDyn(title));
+      label.textContent=tDyn(dynState);
       btn.firstChild.outerHTML=playing?PAUSE:PLAY;
       wrap.classList.toggle("is-listening",playing);
       /* La voz manda: si la tarjeta estaba en lectura manual se desactiva
@@ -1777,7 +1795,7 @@ function syncVideoSoundButton(video){
       if(pendingPlay){
         pendingPlay=false;
         pendingToken++;
-        label.textContent="Escuchar";
+        dynState="Escuchar";label.textContent=tDyn(dynState);
         return;
       }
       $$("audio").forEach(function(other){if(other!==audio&&!other.paused)other.pause();});
@@ -1798,7 +1816,7 @@ function syncVideoSoundButton(video){
            si una descarga falla, se reintenta. Nunca se abandona el
            toque en silencio. Un segundo toque cancela la espera. */
         pendingPlay=true;
-        label.textContent="Cargando";
+        dynState="Cargando";label.textContent=tDyn(dynState);
         var token=++pendingToken;
         var deadline=Date.now()+30000;
         (function waitReady(){
@@ -2163,6 +2181,10 @@ function tr(dict,text){
   for(var k in dict){if(k.length>12&&key.indexOf(k)===0)return text.replace(k,dict[k]);}
   return text;
 }
+window.__tDyn=function(text){
+  var dict=window.__lang==="fr"?FR:(window.__lang==="en"?EN:null);
+  return dict?tr(dict,text):text;
+};
 function setAudio(lang){
   /* Carga perezosa: cambiar de idioma no descarga ningún audio; solo se
      anota el archivo de cada tarjeta y se descarga al pulsar Escuchar. */
@@ -2174,7 +2196,7 @@ function setAudio(lang){
     el.setAttribute("src","assets/"+name);
   });
 }
-function setLang(lang){
+function setLang(lang,persist){
   window.__lang=lang;
   var dict=lang==="fr"?FR:(lang==="en"?EN:{});
   nodes.forEach(function(pair){pair[0].nodeValue=dict===FR||dict===EN?tr(dict,pair[1]):pair[1];});
@@ -2184,14 +2206,18 @@ function setLang(lang){
   if(metaDesc)metaDesc.setAttribute("content",lang==="fr"?FRDESC:(lang==="en"?"Luis Eduardo Chaparro Ch, Digital Strategist (LECH Graphic Design and Advertising): graphic design, professional remote digital photography, video editing, web design, development and maintenance, mini-apps, advertising and digital marketing, artificial intelligence, customer service and technology training for seniors. Over 25 years of experience, 100% online.":origDesc));
   document.querySelectorAll(".lang-switch button").forEach(function(b){
     b.classList.toggle("is-on",b.getAttribute("data-lang")===lang);});
-  try{localStorage.setItem("perfil-lang",lang);}catch(e){}
+  /* Solo se guarda cuando la persona elige bandera o boton de idioma;
+     al cargar no se guarda nada, asi la intro vuelve a salir si cierra
+     sin elegir. */
+  if(persist){try{localStorage.setItem("perfil-lang",lang);}catch(e){}}
   setAudio(lang);
+  (window.__dynRefreshers||[]).forEach(function(f){try{f();}catch(e){}});
 }
 document.querySelectorAll(".lang-switch button").forEach(function(b){
-  b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));});});
+  b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"),true);});});
 var saved=null;try{saved=localStorage.getItem("perfil-lang");}catch(e){}
 var q=new URLSearchParams(location.search).get("lang");
-setLang(q==="fr"||q==="en"||q==="es"?q:(saved==="fr"||saved==="en"||saved==="es"?saved:"es"));
+setLang(q==="fr"||q==="en"||q==="es"?q:(saved==="fr"||saved==="en"||saved==="es"?saved:"es"),false);
 })();
 </script>
 </body>
