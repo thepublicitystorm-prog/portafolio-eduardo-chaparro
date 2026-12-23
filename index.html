@@ -830,8 +830,9 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
   </div>
 </div>
 <script>
-/* Intro PREMIUM DIGITAL EXPERIENCE: solo primera visita sin idioma guardado;
-   ?lang= o idioma elegido entra directo; ?intro=1 fuerza verla (prueba).
+/* Intro PREMIUM DIGITAL EXPERIENCE: se muestra siempre al entrar por el
+   enlace normal, aunque haya idioma guardado (ese idioma queda preseleccionado);
+   solo un enlace directo ?lang= entra sin intro; ?intro=1 también la fuerza.
    Tocar una tarjeta selecciona idioma y actualiza textos/botón en ese solo
    idioma; el botón de entrada lleva al perfil en el idioma seleccionado. */
 (function(){
@@ -841,9 +842,9 @@ html[data-theme="oscuro"] .facts div span{color:#111111}
   try{var params=new URLSearchParams(location.search);q=params.get("lang");force=params.get("intro")==="1";}catch(e){}
   try{saved=localStorage.getItem("perfil-lang");}catch(e){}
   var valid=function(v){return v==="fr"||v==="en"||v==="es";};
-  if(!force&&(valid(q)||valid(saved)))return;
+  if(!force&&valid(q))return;
   var nav=(navigator.language||"es").slice(0,2).toLowerCase();
-  var selected=valid(saved)?saved:(valid(nav)?nav:"es");
+  var selected=valid(q)?q:(valid(saved)?saved:(valid(nav)?nav:"es"));
   var T={
     es:{welcome:"Bienvenido a mi perfil profesional",choose:"Selecciona tu idioma para continuar",enter:"Entrar",greet:"¡Bienvenido!",aria:"Selecciona tu idioma"},
     en:{welcome:"Welcome to my professional profile",choose:"Select your language to continue",enter:"Enter",greet:"Welcome!",aria:"Select your language"},
